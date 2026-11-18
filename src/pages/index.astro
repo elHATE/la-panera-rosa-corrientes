@@ -1,0 +1,35 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Highlights from '../components/Highlights.astro';
+import Menu from '../components/Menu.astro';
+import Moments from '../components/Moments.astro';
+import Locations from '../components/Locations.astro';
+import Events from '../components/Events.astro';
+import Neon from '../components/Neon.astro';
+import About from '../components/About.astro';
+import Gallery from '../components/Gallery.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import MobileActions from '../components/MobileActions.astro';
+import ExperienceDialog from '../components/ExperienceDialog.astro';
+---
+<SiteLayout>
+  <Header />
+  <main id="main-content" tabindex="-1">
+    <Hero />
+    <Highlights />
+    <Menu />
+    <Moments />
+    <Locations />
+    <Events />
+    <Neon />
+    <About />
+    <Gallery />
+    <Faq />
+  </main>
+  <Footer />
+  <MobileActions />
+  <ExperienceDialog />
+</SiteLayout>

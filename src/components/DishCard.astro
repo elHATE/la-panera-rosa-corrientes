@@ -1,0 +1,10 @@
+---
+import { asset } from '../lib/urls.js';
+const { dish } = Astro.props;
+---
+<article class="dish min-w-0">
+  <img class="block w-full object-cover" src={asset(dish.image)} alt={dish.name + ', fotografía de referencia de marca'} width="1333" height="2000" loading="lazy" />
+  <h3>{dish.name}</h3>
+  <p>{dish.desc}</p>
+  <div class="dish-bottom"><strong>{'$' + dish.price.toLocaleString('es-AR')}</strong><span>Precio ilustrativo</span></div>
+</article>

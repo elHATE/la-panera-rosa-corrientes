@@ -1,0 +1,16 @@
+/* Tailwind v4 theme + utilities; preserve the established browser reset. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "./design.css";
+@import "tailwindcss/utilities.css" layer(utilities) source("../");
+@theme {
+  --color-paper: #fffaf5;
+  --color-pink: #f2d9dd;
+  --color-wine: #8d2949;
+  --color-ink: #562b38;
+  --color-muted: #79535e;
+  --color-line: #d9bac1;
+  --color-control: #9b6e7c;
+  --font-body: 'Segoe UI', Arial, sans-serif;
+  --font-display: Georgia, serif;
+}
