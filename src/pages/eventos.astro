@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Events from '../components/Events.astro';
+import { asset, page } from '../lib/urls.js';
+---
+<SiteLayout title="Salón de eventos · La Panera Rosa Corrientes" description="Una propuesta de presentación del salón de eventos: celebraciones, encuentros y consultas para organizar tu próximo festejo.">
+  <PageIntro title="Hay motivos" accent="para celebrar." description="Un cumpleaños, un encuentro con tu equipo o una ocasión especial. Empecemos por imaginar ese momento juntos." />
+  <Events />
+  <section class="editorial-split">
+    <figure><img src={asset('ambiente.webp')} alt="Ambiente de referencia de la marca con mesas y sillones rosas" width="1100" height="1375" loading="lazy" /><figcaption>Imagen de ambiente de marca. Las fotografías del salón de Corrientes se incorporarán con el material del cliente.</figcaption></figure>
+    <div><h2>Un encuentro<br><em>a tu manera.</em></h2><p>Esta es una muestra de cómo presentar las propuestas del salón. Las modalidades disponibles se definirán con el restaurante.</p><ul class="editorial-list"><li><h3>Cumpleaños y celebraciones</h3><p>Una ocasión para reunir a las personas que querés alrededor de una mesa especial.</p></li><li><h3>Encuentros de equipo</h3><p>Reuniones y momentos compartidos fuera de la rutina de trabajo.</p></li><li><h3>Otras ocasiones</h3><p>Contanos qué tenés en mente para consultar si el espacio se adapta a tu idea.</p></li></ul></div>
+  </section>
+  <section class="event-planning"><div><h2>Los detalles<br><em>hacen al festejo.</em></h2><p>Antes de confirmar una reserva, el salón deberá informar estos puntos. No hay condiciones comerciales vigentes en esta presentación.</p><button class="button" data-action="evento">Simular una consulta</button></div><dl><div><dt>Capacidad y espacios</dt><dd>A confirmar con el salón</dd></div><div><dt>Propuesta gastronómica</dt><dd>Opciones y precios por definir</dd></div><div><dt>Servicios y equipamiento</dt><dd>Consultar qué incluye cada propuesta</dd></div><div><dt>Fechas y duración</dt><dd>Sujetas a disponibilidad</dd></div><div><dt>Seña, cancelación y cambios</dt><dd>Políticas pendientes de validación</dd></div></dl></section>
+  <section class="route-cta"><h2>¿Buscás una mesa<br><em>para un plan más pequeño?</em></h2><a class="button" href={page('sucursales')}>Conocé las sucursales</a></section>
+</SiteLayout>

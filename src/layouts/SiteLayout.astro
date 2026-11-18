@@ -1,6 +1,10 @@
 ---
 import '../styles/global.css';
-const { title = 'La Panera Rosa · Corrientes' } = Astro.props;
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileActions from '../components/MobileActions.astro';
+import ExperienceDialog from '../components/ExperienceDialog.astro';
+const { title = 'La Panera Rosa · Corrientes', description = 'Mockup de la experiencia web de La Panera Rosa en Corrientes.' } = Astro.props;
 ---
 <!doctype html>
 <html lang="es-AR">
@@ -11,11 +15,11 @@ const { title = 'La Panera Rosa · Corrientes' } = Astro.props;
     <meta name="theme-color" content="#8d2949" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <meta name="description" content="Mockup de la experiencia web de La Panera Rosa en Corrientes." />
+    <meta name="description" content={description} />
   </head>
   <body class="m-0 bg-paper font-body text-ink">
     <a class="skip" href="#main-content">Saltar al contenido</a>
-    <slot />
+    <Header /><main id="main-content" tabindex="-1"><slot /></main><Footer /><MobileActions /><ExperienceDialog />
     <script>
       import '../scripts/site.js';
     </script>

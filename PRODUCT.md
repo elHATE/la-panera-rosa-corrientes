@@ -1,4 +1,6 @@
 # Producto
+## Arquitectura vigente
+Seis páginas estáticas: Inicio, Carta, Sucursales y reservas, Eventos, Nosotros y Preguntas frecuentes. Inicio muestra una selección de platos, accesos por sucursal, acciones del mes, gift cards, menú express y un adelanto de eventos. Footer compacto con cuatro accesos secundarios. El repositorio público elHATE/la-panera-rosa-corrientes se publica en GitHub Pages; la copia anterior en Sites es independiente.
 ## Platform
 web
 ## Propósito
@@ -8,4 +10,4 @@ Dos sucursales en Corrientes Capital. Presupuesto en ARS. Identidad rosa. Necesi
 ## Decisiones abiertas
 Direcciones, cartas por local, cobros, autorización de marca, proveedores, honorarios finales. El precio es una estimación sugerida, sin investigación de tarifas de mercado.
 ## Implementación
-Astro 7.4.12 con salida static, Tailwind CSS 4.3.5 y plugin oficial @tailwindcss/vite. Quince componentes Astro, layout compartido, catálogo en src/data/menu.js y JavaScript propio para interacciones. Tailwind aporta tema, utilidades y patrones compartidos; el diseño y efectos específicos se conservan en src/styles/design.css. La carta inicial se renderiza al compilar. Selector de dos sucursales y simulaciones de reserva/eventos; sin cobros ni envíos reales. Sitio privado en Sites. GitHub Pages preparado con workflow y rutas según repositorio, sin despliegue GitHub realizado. Documentos comerciales originales separados en outputs.
+Astro 7.4.12 con salida static, Tailwind CSS 4.3.5 y plugin oficial @tailwindcss/vite. Componentes y layout compartidos, catálogo en src/data/menu.js y JavaScript propio para interacciones. Tailwind aporta tema, utilidades y patrones compartidos; el diseño se conserva en src/styles/design.css y las páginas internas en src/styles/pages.css. La carta inicial se renderiza al compilar. Selector de dos sucursales y simulaciones de reserva/eventos; sin cobros ni envíos reales. GitHub Pages con workflow y rutas según repositorio. Documentos comerciales originales separados en outputs.

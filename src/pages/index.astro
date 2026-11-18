@@ -1,35 +1,27 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Highlights from '../components/Highlights.astro';
-import Menu from '../components/Menu.astro';
+import DishCard from '../components/DishCard.astro';
 import Moments from '../components/Moments.astro';
-import Locations from '../components/Locations.astro';
 import Events from '../components/Events.astro';
 import Neon from '../components/Neon.astro';
-import About from '../components/About.astro';
-import Gallery from '../components/Gallery.astro';
-import Faq from '../components/Faq.astro';
-import Footer from '../components/Footer.astro';
-import MobileActions from '../components/MobileActions.astro';
-import ExperienceDialog from '../components/ExperienceDialog.astro';
+import { dishes } from '../data/menu.js';
+import { page } from '../lib/urls.js';
 ---
 <SiteLayout>
-  <Header />
-  <main id="main-content" tabindex="-1">
-    <Hero />
-    <Highlights />
-    <Menu />
-    <Moments />
-    <Locations />
-    <Events />
-    <Neon />
-    <About />
-    <Gallery />
-    <Faq />
-  </main>
-  <Footer />
-  <MobileActions />
-  <ExperienceDialog />
+  <Hero /><Highlights />
+  <section class="home-locations" id="locales">
+    <div><h2>¿Dónde nos<br><em>encontramos?</em></h2><p>Dos sucursales en Corrientes Capital.<br>Elegí tu próxima mesa.</p></div>
+    <div class="branch-shortcuts">
+      {[1, 2].map(n => <article><h3>Sucursal {n}</h3><div><a class="button" href={page('sucursales') + '#sucursal-' + n}>Reservar en sucursal {n}</a><a class="text-link" href={page('carta') + '?sucursal=' + n}>Ver carta de sucursal {n}</a></div></article>)}
+      <a class="text-link" href={page('sucursales')}>Direcciones, horarios y delivery</a>
+    </div>
+  </section>
+  <section id="sabores">
+    <div class="section-heading"><h2>Un primer antojo.<br><em>Y mucho por descubrir.</em></h2><div class="section-aside"><p>De la primera taza a la última cucharada. Una muestra de nuestra carta.</p><a class="text-link" href={page('carta')}>Explorá la carta completa</a></div></div>
+    <div class="dishes grid grid-cols-4 max-[1000px]:grid-cols-2">{dishes.map(dish => <DishCard dish={dish} />)}</div>
+    <p class="fine">Platos y precios ilustrativos en ARS. La disponibilidad se confirmará por sucursal.</p>
+  </section>
+  <Moments /><Events preview /><Neon />
 </SiteLayout>

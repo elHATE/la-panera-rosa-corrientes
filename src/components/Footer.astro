@@ -1,3 +1,16 @@
 ---
+import { page } from '../lib/urls.js';
 ---
-<footer><div class="footer-top"><a class="logo" href="#inicio"><span>La Panera</span><strong>ROSA</strong></a><p>Todo es más rico<br><em>con una pizca de rosa.</em></p><a class="button light" href="#locales">Nos vemos en Panera</a></div><div class="footer-links"><div><h3>Encontranos</h3><a href="#locales">Las dos sucursales</a><a href="#carta">Nuestra carta</a><a href="#eventos">Eventos</a></div><div><h3>Sumate</h3><button data-action="empleo">Trabajá con nosotros</button><button data-action="redes">Instagram · Facebook · TikTok</button></div><div><h3>Una muestra de lo que viene</h3><p>Mockup para presentación al cliente.<br>Sin reservas, pedidos ni pagos reales.</p><a href="https://lapanerarosa.myshopify.com/" target="_blank" rel="noopener">Referencia de marca y fotografías</a></div></div><div class="footer-bottom">La Panera Rosa · Corrientes Capital <span>Prototipo visual e interactivo</span></div></footer>
+<footer class="compact-footer">
+  <div class="footer-main">
+    <a class="logo" href={page()} aria-label="La Panera Rosa, inicio"><span>La Panera</span><strong>ROSA</strong></a>
+    <p class="footer-message">Todo es más rico<br><em>con una pizca de rosa.</em></p>
+    <nav class="footer-quick" aria-label="Pie de página">
+      <a href={page('sucursales')}>Sucursales y horarios</a>
+      <a href={page('preguntas-frecuentes')}>Preguntas frecuentes</a>
+      <button data-action="empleo">Trabajá con nosotros</button>
+      <button data-action="redes">Nuestras redes</button>
+    </nav>
+  </div>
+  <div class="footer-bottom"><span>Corrientes Capital · Mockup de presentación</span><a href="https://lapanerarosa.myshopify.com/" target="_blank" rel="noopener">Fotografías de referencia</a></div>
+</footer>

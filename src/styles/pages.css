@@ -1,0 +1,96 @@
+/* Internal pages inherit the established paper, rose, wine and editorial type. */
+@layer components {
+  header nav a[aria-current="page"] { color:var(--wine); text-decoration:underline; text-underline-offset:7px; text-decoration-thickness:2px }
+  header nav .mobile-only { display:none }
+  main>section.page-intro { padding-block:40px 58px; background:#f5e6e5; max-width:none }
+  .back-home { display:inline-flex; align-items:center; min-height:44px; font-size:13px; text-decoration:underline; text-underline-offset:4px; margin-bottom:20px }
+  .page-intro h1 { font-size:clamp(46px,5.5vw,76px); line-height:1.05; max-width:20ch; text-wrap:balance }
+  .page-intro>p { font-size:16px; margin-top:25px; max-width:62ch; color:var(--muted) }
+  .section-aside { width:310px; flex-shrink:0; font-size:14px; color:var(--muted) }
+  .section-aside .text-link { color:var(--wine); margin-top:14px }
+  .home-locations { display:grid; grid-template-columns:1fr 1.2fr; gap:9%; align-items:start }
+  .home-locations>div>p { color:var(--muted); margin-top:22px; font-size:15px }
+  .branch-shortcuts article { border-top:1px solid var(--line); padding:25px 0 }
+  .branch-shortcuts h3 { font-size:28px; margin-bottom:18px }
+  .branch-shortcuts article>div { display:flex; align-items:center; flex-wrap:wrap; gap:12px 24px }
+  .branch-shortcuts>.text-link { margin-top:8px }
+  main>section.contact-strip,.event-planning,.team-section { display:grid; grid-template-columns:1fr 1fr; gap:9%; align-items:start; background:#f5e9e4 }
+  .contact-strip p,.team-section p { color:var(--muted); margin-top:22px; font-size:15px }
+  .contact-strip .text-link,.team-section .text-link { margin-top:18px }
+  .editorial-split { display:grid; grid-template-columns:1fr 1fr; gap:9%; align-items:center }
+  .editorial-split img { display:block; width:100%; height:610px; object-fit:cover; border-radius:140px 140px 4px 4px }
+  .editorial-split figcaption { font-size:12px; color:var(--muted); margin-top:15px; max-width:55ch }
+  .editorial-split h2+p { font-size:15px; color:var(--muted); margin-top:24px }
+  .editorial-list { list-style:none; padding:0; margin:28px 0 0 }
+  .editorial-list li { border-top:1px solid var(--line); padding:22px 0 }
+  .editorial-list h3 { font-size:26px }
+  .editorial-list p { margin-top:12px; font-size:14px; color:var(--muted) }
+  .event-planning>div>p { color:var(--muted); font-size:15px; margin:24px 0 }
+  .event-planning dl { margin:0 }
+  .event-planning dl>div { display:block; padding-block:16px }
+  .event-planning dt { font-weight:600; font-size:14px }
+  .event-planning dd { margin-top:6px; font-size:14px }
+  .route-cta { display:flex; align-items:center; justify-content:space-between; gap:30px }
+  .route-cta h2 { font-size:clamp(34px,3.7vw,48px) }
+  .route-cta .button { flex-shrink:0 }
+  .values-section { background:var(--pink) }
+  .values-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px }
+  .values-grid article { border-top:1px solid var(--control-line); padding-top:24px }
+  .values-grid h3 { font-size:32px }
+  .values-grid p { margin-top:18px; font-size:15px; color:var(--muted) }
+  .faq-page { display:grid; grid-template-columns:240px minmax(0,1fr); gap:8%; align-items:start }
+  .faq-topics { display:flex; flex-direction:column; gap:0; font-size:14px }
+  .faq-topics a { padding:15px 0; border-bottom:1px solid var(--line); min-height:48px; display:flex; align-items:center }
+  .faq-groups>section { margin-bottom:60px; scroll-margin-top:30px }
+  .faq-groups>section:last-child { margin-bottom:0 }
+  .faq-groups h2 { font-size:34px; margin-bottom:15px }
+  .faq-groups p { font-size:15px; line-height:1.7; max-width:65ch }
+  .faq-groups p a { text-decoration:underline; text-underline-offset:3px; color:var(--wine) }
+  .local-grid article { scroll-margin-top:30px }
+  .compact-footer { padding-top:36px }
+  .footer-main { display:flex; align-items:center; justify-content:space-between; gap:32px; padding-bottom:28px }
+  .footer-message { font:26px/1.2 Georgia,serif }
+  .footer-message em { color:var(--paper) }
+  .footer-quick { display:grid; grid-template-columns:1fr 1fr; gap:0 28px }
+  .footer-quick a,.footer-quick button { min-height:44px; display:flex; align-items:center; padding:8px 0; background:none; border:0; color:var(--paper); font-size:13px; text-align:left }
+  .compact-footer a:hover,.footer-quick button:hover { color:white; text-decoration:underline; text-underline-offset:4px }
+  .compact-footer .footer-bottom { align-items:center; gap:8px 24px; padding-top:12px }
+  .compact-footer .footer-bottom a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:4px }
+  @media(max-width:1000px) {
+    .editorial-split { gap:6% }
+    .editorial-split img { height:560px }
+    .faq-page { grid-template-columns:190px minmax(0,1fr); gap:6% }
+    .branch-shortcuts article>div { align-items:flex-start; flex-direction:column }
+  }
+  @media(max-width:680px) {
+    header[data-menu-open] nav .mobile-only { display:inline-flex }
+    main>section.page-intro { padding-block:22px 40px }
+    .page-intro h1 { font-size:clamp(40px,10.8vw,58px) }
+    .page-intro>p { font-size:15px; margin-top:22px }
+    .back-home { margin-bottom:15px }
+    .home-locations,.editorial-split,main>section.contact-strip,.event-planning,.team-section { grid-template-columns:1fr; gap:30px }
+    .branch-shortcuts article>div { flex-direction:row; align-items:center; gap:10px 20px }
+    .branch-shortcuts .button { font-size:13px }
+    .section-aside { width:auto; margin-top:22px }
+    .editorial-split img { height:410px; border-radius:100px 100px 4px 4px }
+    .editorial-split figcaption { font-size:12px }
+    .values-grid { grid-template-columns:1fr; gap:25px }
+    .values-grid h3 { font-size:29px }
+    .values-grid p { margin-top:12px }
+    .route-cta { flex-direction:column; align-items:flex-start }
+    .faq-page { grid-template-columns:1fr; gap:35px }
+    .faq-topics { display:grid; grid-template-columns:1fr 1fr; gap:0 20px }
+    .faq-topics a { font-size:13px }
+    .faq-groups h2 { font-size:30px }
+    .faq-groups>section { margin-bottom:40px }
+    .footer-main { flex-wrap:wrap; gap:25px; padding-bottom:22px }
+    .footer-message { font-size:23px }
+    .footer-quick { flex-basis:100%; gap:0 18px }
+    .compact-footer .footer-bottom { display:flex; flex-wrap:wrap }
+    .compact-footer .footer-bottom span { margin:0 }
+    .local-grid dl>div { flex-direction:column; gap:4px }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .page-intro h1 { animation:invitation 650ms var(--arrival) both }
+  }
+}

@@ -1,3 +1,4 @@
 ---
+import { page } from '../lib/urls.js';
 ---
-<div class="mobile-actions"><a href="#carta">Ver carta</a><a href="#locales">Reservar una mesa</a></div>
+<div class="mobile-actions"><a href={page('carta')}>Ver carta</a><a href={page('sucursales')}>Reservar una mesa</a></div>

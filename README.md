@@ -29,14 +29,15 @@ Este último comando construye y verifica una copia con base `/panera-pages-test
 
 ## Estructura
 
-- `src/pages/index.astro`: composición de la página.
+- `src/pages/`: seis páginas estáticas: inicio, carta, sucursales, eventos, nosotros y preguntas frecuentes.
 - `src/layouts/SiteLayout.astro`: documento, metadatos, estilos y JavaScript compartidos.
 - `src/components/`: cabecera, portada, carta, promociones, sucursales, eventos, neón, historia, galería, FAQ, pie y diálogo.
 - `src/data/menu.js`: productos ilustrativos.
-- `src/lib/urls.js`: URLs de imágenes compatibles con la ruta del repositorio.
+- `src/lib/urls.js`: URLs de páginas e imágenes compatibles con la ruta del repositorio. La carta acepta `?sucursal=1` o `?sucursal=2`.
 - `src/scripts/`: interacciones de carta/formularios, movimiento y bloques visuales.
 - `src/styles/global.css`: tema y utilidades Tailwind.
 - `src/styles/design.css`: diseño y efectos específicos de la marca, conservados en la capa de componentes. Patrones compartidos usan `@apply` y las plantillas usan utilidades Tailwind.
+- `src/styles/pages.css`: páginas internas y footer compacto. Los detalles de pagos y políticas están en FAQ; horarios, contacto y delivery en Sucursales.
 - `public/assets/`: imágenes de referencia; ver `ASSETS.md`.
 
 Se omite deliberadamente Preflight de Tailwind para conservar el reset y la apariencia ya revisados. Tailwind se compila localmente: no se utiliza un CDN ni un compilador en el navegador. La carta se renderiza durante el build; el JavaScript agrega búsqueda y filtros después.

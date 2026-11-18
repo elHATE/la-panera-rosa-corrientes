@@ -1,4 +1,14 @@
 ---
+import { page } from '../lib/urls.js';
+const links = [['carta', 'Carta'], ['sucursales', 'Sucursales'], ['eventos', 'Eventos'], ['nosotros', 'Nosotros']];
 ---
 <div class="demo-bar text-center">Vista de presentación · Contenidos y precios de ejemplo · Reservas y compras simuladas</div>
-<header><a class="logo" href="#inicio"><span>La Panera</span><strong>ROSA</strong></a><button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menú <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button><nav id="main-nav" aria-label="Principal"><a href="#carta">La carta</a><a href="#locales">Nuestros locales</a><a href="#momentos">Momentos en rosa</a><a href="#nosotros">Nosotros</a><a href="#eventos" class="mobile-only">Eventos</a><a href="#preguntas" class="mobile-only">Preguntas frecuentes</a></nav><a class="button small" href="#locales">Reservá tu mesa</a></header>
+<header>
+  <a class="logo" href={page()} aria-label="La Panera Rosa, inicio"><span>La Panera</span><strong>ROSA</strong></a>
+  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menú <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+  <nav id="main-nav" aria-label="Principal">
+    {links.map(([route, label]) => <a href={page(route)} aria-current={Astro.url.pathname === page(route) ? 'page' : undefined}>{label}</a>)}
+    <a class="mobile-only" href={page('preguntas-frecuentes')} aria-current={Astro.url.pathname === page('preguntas-frecuentes') ? 'page' : undefined}>Preguntas frecuentes</a>
+  </nav>
+  <a class="button small" href={page('sucursales')}>Reservá tu mesa</a>
+</header>

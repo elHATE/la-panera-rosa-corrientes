@@ -3,6 +3,9 @@ import { asset } from '../lib/urls.js';
 let filter='all';
 const norm=s=>s.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const search=document.querySelector('#search'),selector=document.querySelector('#menu-local');
+if (search && selector) {
+const requestedLocal = new URLSearchParams(location.search).get('sucursal');
+if (['1', '2'].includes(requestedLocal)) selector.value = requestedLocal;
 function render(){
  const q=norm(search.value.trim());
  const selected=dishes.filter(d=>(filter==='all'||d.cat===filter)&&norm(d.name+' '+d.desc).includes(q));
@@ -14,10 +17,12 @@ function render(){
 }
 function resetMenu(){filter='all';search.value='';render();search.focus({preventScroll:true});}
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;render();}));
-search.addEventListener('input',render);selector.addEventListener('change',render);
+search.addEventListener('input',render);selector.addEventListener('change',()=>{const url=new URL(location.href);url.searchParams.set('sucursal',selector.value);history.replaceState(null,'',url);render();});
 document.querySelector('#reset-menu').addEventListener('click',resetMenu);
 document.querySelector('#clear-filters').addEventListener('click',resetMenu);
-document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',()=>{selector.value=b.dataset.menu;filter='all';search.value='';render();document.querySelector('#carta').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});selector.focus({preventScroll:true});}));
+
+render();
+}
 
 const toggle=document.querySelector('#menu-toggle'),header=document.querySelector('header');
 function closeMenu(returnFocus=false){toggle.setAttribute('aria-expanded','false');header.removeAttribute('data-menu-open');if(returnFocus)toggle.focus();}
@@ -51,7 +56,6 @@ function setupForm(form){
   form.hidden=true;content.append(summary);summary.focus();
  });
 }
-document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{content.innerHTML=views[b.dataset.action](b.dataset.local||selector.value);dialog.showModal();const form=content.querySelector('form');if(form)setupForm(form);}));
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{content.innerHTML=views[b.dataset.action](b.dataset.local||selector?.value||'1');dialog.showModal();const form=content.querySelector('form');if(form)setupForm(form);}));
 document.querySelector('#close-dialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-render();

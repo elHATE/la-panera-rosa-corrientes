@@ -1,0 +1,11 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Faq from '../components/Faq.astro';
+import { page } from '../lib/urls.js';
+---
+<SiteLayout title="Preguntas frecuentes · La Panera Rosa Corrientes" description="Consultas sobre reservas, delivery, accesibilidad, mascotas, medios de pago y gift cards. Información de demostración.">
+  <PageIntro title="Antes de venir," accent="resolvamos tus dudas." description="Encontrá la información para preparar tu visita. Los datos operativos y las políticas todavía deben confirmarse con cada sucursal." />
+  <Faq />
+  <section class="route-cta"><h2>¿Te quedó<br><em>alguna pregunta?</em></h2><a class="button" href={page('sucursales') + '#contacto'}>Ver contacto por sucursal</a></section>
+</SiteLayout>

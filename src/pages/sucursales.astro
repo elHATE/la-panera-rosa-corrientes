@@ -1,0 +1,11 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Locations from '../components/Locations.astro';
+import { page } from '../lib/urls.js';
+---
+<SiteLayout title="Sucursales y reservas · La Panera Rosa Corrientes" description="Reservas, carta, horarios y delivery de las dos sucursales de Corrientes Capital. Recorrido de demostración.">
+  <PageIntro title="Tu próxima mesa" accent="está en Corrientes." description="Toda la información de cada local en un solo lugar: reservá, elegí qué comer o descubrí cómo pedir para disfrutar en casa." />
+  <Locations />
+  <section class="contact-strip" id="contacto"><div><h2>Antes de salir,<br><em>hablemos.</em></h2><p>Los teléfonos, WhatsApp, correo y enlaces a mapas se incorporarán al confirmar los datos de cada sucursal.</p></div><div><p>¿Querés saber sobre accesibilidad, mascotas o preferencias alimentarias?</p><a class="text-link" href={page('preguntas-frecuentes') + '#tu-visita'}>Consultá las preguntas frecuentes</a></div></section>
+</SiteLayout>
