@@ -3,7 +3,10 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 
 const directory = path.resolve(process.env.VERIFY_DIR || 'dist');
-const base = process.env.VERIFY_BASE || '/';
+const repository = (process.env.GITHUB_REPOSITORY || '').split('/')[1] || '';
+const repositoryBase = repository && !repository.endsWith('.github.io') ? `/${repository}/` : '/';
+const configuredBase = process.env.VERIFY_BASE || process.env.SITE_BASE || (process.env.DEPLOY_TARGET === 'github' ? repositoryBase : '/');
+const base = `/${configuredBase.split('/').filter(Boolean).join('/')}${configuredBase === '/' ? '' : '/'}`;
 const html = fs.readFileSync(path.join(directory, 'index.html'), 'utf8');
 const stripBase = value => {
   const raw = value.split(/[?#]/)[0];

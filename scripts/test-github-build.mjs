@@ -11,5 +11,5 @@ const base = '/panera-pages-test/';
 const env = { ...process.env, DEPLOY_TARGET: 'github', GITHUB_REPOSITORY: 'example/panera-pages-test', SITE_BASE: base, SITE_URL: 'https://example.github.io' };
 const result = spawnSync(node, [astro, 'build', '--outDir', outDir], { env, stdio: 'inherit' });
 if (result.status !== 0) process.exit(result.status || 1);
-const verification = spawnSync(node, ['scripts/verify-build.mjs'], { env: { ...env, VERIFY_DIR: outDir, VERIFY_BASE: base }, stdio: 'inherit' });
+const verification = spawnSync(node, ['scripts/verify-build.mjs'], { env: { ...env, VERIFY_DIR: outDir }, stdio: 'inherit' });
 process.exit(verification.status === 0 ? 0 : verification.status || 1);
