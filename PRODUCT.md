@@ -1,6 +1,6 @@
 # Producto
 ## Arquitectura vigente
-Seis páginas estáticas: Inicio, Carta, Sucursales y reservas, Eventos, Nosotros y Preguntas frecuentes. Inicio muestra una selección de platos, accesos por sucursal, acciones del mes, gift cards, menú express y un adelanto de eventos. Footer compacto con cuatro accesos secundarios. El repositorio público elHATE/la-panera-rosa-corrientes se publica en GitHub Pages; la copia anterior en Sites es independiente.
+Seis páginas estáticas: Inicio, Carta, Sucursales y reservas, Eventos, Nosotros y Preguntas frecuentes. Inicio muestra una selección de platos, accesos por sucursal, acciones del mes, gift cards, menú express y un adelanto de eventos. Footer compacto con seis accesos secundarios: sucursales y horarios, FAQ, medios de pago, empleo, contacto y redes. El repositorio público elHATE/la-panera-rosa-corrientes se publica en GitHub Pages; la copia anterior en Sites es independiente.
 ## Platform
 web
 ## Propósito

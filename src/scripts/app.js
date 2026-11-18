@@ -59,3 +59,11 @@ function setupForm(form){
 document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{content.innerHTML=views[b.dataset.action](b.dataset.local||selector?.value||'1');dialog.showModal();const form=content.querySelector('form');if(form)setupForm(form);}));
 document.querySelector('#close-dialog').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
+
+// Links to a specific FAQ open its answer, including after in-page navigation.
+function openLinkedAnswer(){
+ const answer=document.getElementById(location.hash.slice(1));
+ if(answer instanceof HTMLDetailsElement) answer.open=true;
+}
+openLinkedAnswer();
+window.addEventListener('hashchange',openLinkedAnswer);

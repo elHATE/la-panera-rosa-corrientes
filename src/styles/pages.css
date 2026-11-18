@@ -51,7 +51,7 @@
   .footer-main { display:flex; align-items:center; justify-content:space-between; gap:32px; padding-bottom:28px }
   .footer-message { font:26px/1.2 Georgia,serif }
   .footer-message em { color:var(--paper) }
-  .footer-quick { display:grid; grid-template-columns:1fr 1fr; gap:0 28px }
+  .footer-quick { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px }
   .footer-quick a,.footer-quick button { min-height:44px; display:flex; align-items:center; padding:8px 0; background:none; border:0; color:var(--paper); font-size:13px; text-align:left }
   .compact-footer a:hover,.footer-quick button:hover { color:white; text-decoration:underline; text-underline-offset:4px }
   .compact-footer .footer-bottom { align-items:center; gap:8px 24px; padding-top:12px }
