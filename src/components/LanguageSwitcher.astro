@@ -6,7 +6,7 @@ const names = { es: 'Español', en: 'English', pt: 'Português' };
 const route = routeKey(Astro.url.pathname);
 ---
 <details class="language-switcher">
-  <summary aria-label={t(lang, 'Cambiar idioma')}>{names[lang]}</summary>
+  <summary aria-label={t(lang, 'Cambiar idioma') + ': ' + names[lang]} title={names[lang]}>{lang.toUpperCase()}</summary>
   <ul aria-label={t(lang, 'Idioma')}>
     {locales.map(code => <li><a href={page(route, code)} lang={languageTags[code]} hreflang={languageTags[code]} data-language={code} aria-current={code === lang ? 'true' : undefined}>{names[code]}</a></li>)}
   </ul>

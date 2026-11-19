@@ -9,7 +9,7 @@ Español, inglés y portugués de Brasil. Astro genera 18 páginas estáticas, s
 - Portugués usa `/pt/`, `/pt/cardapio/`, `/pt/unidades/`, `/pt/eventos/`, `/pt/sobre/` y `/pt/perguntas-frequentes/`.
 - `src/views/` contiene las seis plantillas compartidas. Las entradas de `src/pages/` pasan el idioma a los componentes.
 - `src/i18n/en.json` y `pt.json` guardan las traducciones con el texto español como clave. `src/i18n/routes.js` mantiene las equivalencias entre páginas.
-- El selector enlaza a la página equivalente y, con JavaScript, conserva `?sucursal=1` o `2` y el fragmento de la URL. Funciona como enlaces estáticos sin JavaScript, con sucursal por defecto.
+- El selector discreto ES/EN/PT está en la franja superior, separado del navbar en escritorio y móvil. Al abrirlo muestra los nombres completos. Enlaza a la página equivalente y, con JavaScript, conserva `?sucursal=1` o `2` y el fragmento de la URL. Funciona como enlaces estáticos sin JavaScript, con sucursal por defecto.
 - Precios y disponibilidad se mantienen una sola vez en `src/data/menu.js`; los precios se muestran como ARS en los tres idiomas.
 - Cada página incluye `lang`, canonical y alternates `hreflang`; `sitemap.xml` lista las 18 versiones. Se conserva `noindex` mientras sea una presentación con datos de ejemplo.
 - El idioma no se cambia automáticamente ni se redirigen enlaces compartidos.
