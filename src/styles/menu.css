@@ -1,7 +1,6 @@
 @layer components {
-  main>section.menu-page { padding-top:30px; padding-bottom:64px }
+  main>section.menu-page { padding-top:48px; padding-bottom:64px }
   .menu-heading { display:grid; grid-template-columns:minmax(0,1fr) 285px; gap:10%; align-items:end; padding-bottom:30px }
-  .menu-heading .back-home { margin-bottom:18px }
   .menu-heading h1 { font-size:clamp(44px,5.2vw,68px); line-height:1.05; text-wrap:balance }
   .menu-heading>div>p { font-size:15px; line-height:1.65; color:var(--muted); max-width:48ch; margin-top:22px }
   .menu-location { padding-bottom:4px }
@@ -44,9 +43,8 @@
     .menu-dish p { max-width:48ch }
   }
   @media(max-width:680px) {
-    main>section.menu-page { padding-top:20px; padding-bottom:45px }
+    main>section.menu-page { padding-top:32px; padding-bottom:45px }
     .menu-heading { grid-template-columns:1fr; gap:25px; padding-bottom:12px }
-    .menu-heading .back-home { margin-bottom:14px }
     .menu-heading h1 { font-size:clamp(39px,10.5vw,54px) }
     .menu-heading>div>p { font-size:14px; margin-top:18px }
     .menu-location .text-link { margin-top:4px }

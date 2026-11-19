@@ -1,6 +1,5 @@
 ---
 import { t } from '../i18n/index.js';
-import { page } from '../lib/urls.js';
 import { getDishes, categories } from '../data/menu.js';
 import DishCard from './DishCard.astro';
 const lang = Astro.props.lang || 'es';
@@ -8,7 +7,7 @@ const dishes = getDishes(lang);
 ---
 <section id="carta" class="menu-page">
   <div class="menu-heading">
-    <div><a class="back-home" href={page('', lang)}>{t(lang, 'Inicio')}</a><h1>{t(lang, 'La carta.')}<br><em>{t(lang, 'Tu próximo antojo.')}</em></h1><p>{t(lang, 'Algo dulce, un brunch sin apuro o una pausa para almorzar. Encontrá lo que te tienta hoy.')}</p></div>
+    <div><h1>{t(lang, 'La carta.')}<br><em>{t(lang, 'Tu próximo antojo.')}</em></h1><p>{t(lang, 'Algo dulce, un brunch sin apuro o una pausa para almorzar. Encontrá lo que te tienta hoy.')}</p></div>
     <div class="menu-location"><label for="menu-local">{t(lang, 'Elegí dónde vas a disfrutarlo')}</label><select id="menu-local"><option value="1">{t(lang, 'Corrientes · Sucursal 1')}</option><option value="2">{t(lang, 'Corrientes · Sucursal 2')}</option></select><button class="text-link" data-action="reserva">{t(lang, 'Reservar en este local')}</button></div>
   </div>
   <p class="menu-caption">{t(lang, 'Carta de ejemplo · Precios en pesos argentinos (ARS) · Disponibilidad a confirmar por sucursal.')}</p>

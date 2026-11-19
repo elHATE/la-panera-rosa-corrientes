@@ -1,5 +1,8 @@
 # Dirección
 
+## Títulos sin enlace de retorno
+Por pedido del usuario, las páginas internas y la carta comienzan directamente con su título. Se elimina el enlace Inicio/Home/Início sobre el encabezado en todos los idiomas. El logo de la cabecera y del footer conserva el acceso a la portada del idioma actual. Se ajusta el espacio superior de los títulos a 48–58 px en escritorio y 32 px en móvil, sin el hueco del control eliminado.
+
 ## Carta con lectura de menú
 La carta reemplaza las dos introducciones repetidas por una cabecera con título, local y acceso a reserva. Categorías con conteos reales del catálogo ilustrativo: Toda la carta, Brunch, Dulce y Salado. Búsqueda por nombre o descripción, orden original y precio ascendente/descendente, conteo anunciado y acción de restablecer. Composición de dos columnas con filas de fotografía y texto en escritorio; una columna en tablet y móvil. Las fotografías del inicio conservan su composición anterior. Los platos se renderizan una vez y la búsqueda oculta/reordena esos mismos nodos. Se evitan etiquetas alimentarias sin validar y se ofrece una aclaración desplegable. Precios en ARS y traducciones en los tres idiomas. No se agregan productos, precios, fotografías ni servicios comerciales.
 

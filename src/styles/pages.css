@@ -2,8 +2,7 @@
 @layer components {
   header nav a[aria-current="page"] { color:var(--wine); text-decoration:underline; text-underline-offset:7px; text-decoration-thickness:2px }
   header nav .mobile-only { display:none }
-  main>section.page-intro { padding-block:40px 58px; background:#f5e6e5; max-width:none }
-  .back-home { display:inline-flex; align-items:center; min-height:44px; font-size:13px; text-decoration:underline; text-underline-offset:4px; margin-bottom:20px }
+  main>section.page-intro { padding-block:58px 54px; background:#f5e6e5; max-width:none }
   .page-intro h1 { font-size:clamp(46px,5.5vw,76px); line-height:1.05; max-width:20ch; text-wrap:balance }
   .page-intro>p { font-size:16px; margin-top:25px; max-width:62ch; color:var(--muted) }
   .section-aside { width:310px; flex-shrink:0; font-size:14px; color:var(--muted) }
@@ -64,10 +63,9 @@
   }
   @media(max-width:680px) {
     header[data-menu-open] nav .mobile-only { display:inline-flex }
-    main>section.page-intro { padding-block:22px 40px }
+    main>section.page-intro { padding-block:32px 40px }
     .page-intro h1 { font-size:clamp(40px,10.8vw,58px) }
     .page-intro>p { font-size:15px; margin-top:22px }
-    .back-home { margin-bottom:15px }
     .home-locations,.editorial-split,main>section.contact-strip,.event-planning,.team-section { grid-template-columns:1fr; gap:30px }
     .branch-shortcuts article>div { flex-direction:row; align-items:center; gap:10px 20px }
     .branch-shortcuts .button { font-size:13px }
