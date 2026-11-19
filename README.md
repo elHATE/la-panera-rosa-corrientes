@@ -1,5 +1,19 @@
 # La Panera Rosa · Corrientes
 
+## Idiomas
+
+Español, inglés y portugués de Brasil. Astro genera 18 páginas estáticas, sin servicio de traducción en el navegador. Los textos en inglés y portugués son una propuesta para revisión del cliente antes de la publicación definitiva.
+
+- Español conserva `/`, `/carta/`, `/sucursales/`, `/eventos/`, `/nosotros/` y `/preguntas-frecuentes/`.
+- Inglés usa `/en/`, `/en/menu/`, `/en/locations/`, `/en/events/`, `/en/about/` y `/en/faq/`.
+- Portugués usa `/pt/`, `/pt/cardapio/`, `/pt/unidades/`, `/pt/eventos/`, `/pt/sobre/` y `/pt/perguntas-frequentes/`.
+- `src/views/` contiene las seis plantillas compartidas. Las entradas de `src/pages/` pasan el idioma a los componentes.
+- `src/i18n/en.json` y `pt.json` guardan las traducciones con el texto español como clave. `src/i18n/routes.js` mantiene las equivalencias entre páginas.
+- El selector enlaza a la página equivalente y, con JavaScript, conserva `?sucursal=1` o `2` y el fragmento de la URL. Funciona como enlaces estáticos sin JavaScript, con sucursal por defecto.
+- Precios y disponibilidad se mantienen una sola vez en `src/data/menu.js`; los precios se muestran como ARS en los tres idiomas.
+- Cada página incluye `lang`, canonical y alternates `hreflang`; `sitemap.xml` lista las 18 versiones. Se conserva `noindex` mientras sea una presentación con datos de ejemplo.
+- El idioma no se cambia automáticamente ni se redirigen enlaces compartidos.
+
 Mockup estático construido con **Astro 7.4.12 + Tailwind CSS 4.3.5**. Conserva el diseño, las fotos superpuestas, la galería, el neón, la carta y los formularios simulados. No necesita un servidor de aplicación en producción.
 
 ## Desarrollo
@@ -29,7 +43,7 @@ Este último comando construye y verifica una copia con base `/panera-pages-test
 
 ## Estructura
 
-- `src/pages/`: seis páginas estáticas: inicio, carta, sucursales, eventos, nosotros y preguntas frecuentes.
+- `src/pages/` y `src/views/`: seis páginas compartidas en tres idiomas, más el mapa del sitio.
 - `src/layouts/SiteLayout.astro`: documento, metadatos, estilos y JavaScript compartidos.
 - `src/components/`: cabecera, portada, carta, promociones, sucursales, eventos, neón, historia, galería, FAQ, pie y diálogo.
 - `src/data/menu.js`: productos ilustrativos.

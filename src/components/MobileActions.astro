@@ -1,4 +1,7 @@
 ---
+import { t } from '../i18n/index.js';
+const lang = Astro.props.lang || 'es';
+
 import { page } from '../lib/urls.js';
 ---
-<div class="mobile-actions"><a href={page('carta')}>Ver carta</a><a href={page('sucursales')}>Reservar una mesa</a></div>
+<div class="mobile-actions"><a href={page('carta', lang)}>{t(lang, "Ver carta")}</a><a href={page('sucursales', lang)}>{t(lang, "Reservar una mesa")}</a></div>

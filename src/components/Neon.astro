@@ -1,4 +1,7 @@
 ---
+import { t } from '../i18n/index.js';
+const lang = Astro.props.lang || 'es';
+
 import { asset, page } from '../lib/urls.js';
 ---
-<section class="neon-section is-lit" id="rosa"><figure class="neon-photo"><img src={asset("neon.webp")} alt="Letrero de neón rosa de La Panera Rosa, fotografía de referencia de marca" width="881" height="1100" loading="lazy"></figure><div class="neon-copy"><h2>Los mejores planes<br><em>tienen un poco de rosa.</em></h2><p>Una mesa, algo rico y esa charla que no querés que termine. El resto puede esperar.</p><a class="button light" href={page('sucursales')}>Encontrá tu próxima mesa</a></div></section>
+<section class="neon-section is-lit" id="rosa"><figure class="neon-photo"><img src={asset("neon.webp")} alt={t(lang, "Letrero de neón rosa de La Panera Rosa, fotografía de referencia de marca")} width="881" height="1100" loading="lazy"></figure><div class="neon-copy"><h2>{t(lang, "Los mejores planes")}<br><em>{t(lang, "tienen un poco de rosa.")}</em></h2><p>{t(lang, "Una mesa, algo rico y esa charla que no querés que termine. El resto puede esperar.")}</p><a class="button light" href={page('sucursales', lang)}>{t(lang, "Encontrá tu próxima mesa")}</a></div></section>

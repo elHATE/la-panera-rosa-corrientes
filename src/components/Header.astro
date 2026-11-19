@@ -1,14 +1,18 @@
 ---
 import { page } from '../lib/urls.js';
+import { t } from '../i18n/index.js';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+const { lang = 'es' } = Astro.props;
 const links = [['carta', 'Carta'], ['sucursales', 'Sucursales'], ['eventos', 'Eventos'], ['nosotros', 'Nosotros']];
 ---
-<div class="demo-bar text-center">Vista de presentación · Contenidos y precios de ejemplo · Reservas y compras simuladas</div>
+<div class="demo-bar text-center">{t(lang, 'Vista de presentación · Contenidos y precios de ejemplo · Reservas y compras simuladas')}</div>
 <header>
-  <a class="logo" href={page()} aria-label="La Panera Rosa, inicio"><span>La Panera</span><strong>ROSA</strong></a>
-  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menú <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
-  <nav id="main-nav" aria-label="Principal">
-    {links.map(([route, label]) => <a href={page(route)} aria-current={Astro.url.pathname === page(route) ? 'page' : undefined}>{label}</a>)}
-    <a class="mobile-only" href={page('preguntas-frecuentes')} aria-current={Astro.url.pathname === page('preguntas-frecuentes') ? 'page' : undefined}>Preguntas frecuentes</a>
+  <a class="logo" href={page('', lang)} aria-label={t(lang, 'La Panera Rosa, inicio')}><span>La Panera</span><strong>ROSA</strong></a>
+  <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">{t(lang, 'Menú')} <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+  <nav id="main-nav" aria-label={t(lang, 'Principal')}>
+    {links.map(([route, label]) => <a href={page(route, lang)} aria-current={Astro.url.pathname === page(route, lang) ? 'page' : undefined}>{t(lang, label)}</a>)}
+    <a class="mobile-only" href={page('preguntas-frecuentes', lang)} aria-current={Astro.url.pathname === page('preguntas-frecuentes', lang) ? 'page' : undefined}>{t(lang, 'Preguntas frecuentes')}</a>
+    <LanguageSwitcher lang={lang} />
   </nav>
-  <a class="button small" href={page('sucursales')}>Reservá tu mesa</a>
+  <a class="button small" href={page('sucursales', lang)}>{t(lang, 'Reservá tu mesa')}</a>
 </header>

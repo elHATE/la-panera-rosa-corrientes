@@ -1,5 +1,6 @@
 # Producto
 ## Arquitectura vigente
+Tres idiomas: español argentino, inglés y portugués de Brasil. Se comparten seis plantillas y se generan 18 páginas estáticas. El selector conserva la página equivalente y la sucursal elegida. Las traducciones son propuestas para revisión del restaurante. La carta y las consultas simuladas se traducen; fotos, precios y disponibilidad se mantienen compartidos. El presupuesto PDF previo no cambia por esta implementación de demostración.
 Seis páginas estáticas: Inicio, Carta, Sucursales y reservas, Eventos, Nosotros y Preguntas frecuentes. Inicio muestra una selección de platos, accesos por sucursal, acciones del mes, gift cards, menú express y un adelanto de eventos. Footer compacto con seis accesos secundarios: sucursales y horarios, FAQ, medios de pago, empleo, contacto y redes. El repositorio público elHATE/la-panera-rosa-corrientes se publica en GitHub Pages; la copia anterior en Sites es independiente.
 ## Platform
 web

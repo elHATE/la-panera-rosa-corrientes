@@ -1,0 +1,18 @@
+---
+import Home from '../../views/index.astro';
+import Menu from '../../views/carta.astro';
+import Locations from '../../views/sucursales.astro';
+import Events from '../../views/eventos.astro';
+import About from '../../views/nosotros.astro';
+import Faq from '../../views/preguntas-frecuentes.astro';
+import { routeSlugs } from '../../i18n/routes.js';
+export function getStaticPaths() {
+  return ['en', 'pt'].flatMap(lang => Object.keys(routeSlugs).map(route => ({
+    params: { lang, path: routeSlugs[route][lang] || undefined }, props: { lang, route },
+  })));
+}
+const { lang, route } = Astro.props;
+const views = { '': Home, carta: Menu, sucursales: Locations, eventos: Events, nosotros: About, 'preguntas-frecuentes': Faq };
+const View = views[route];
+---
+<View lang={lang} />

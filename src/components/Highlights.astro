@@ -1,3 +1,6 @@
 ---
+import { t } from '../i18n/index.js';
+const lang = Astro.props.lang || 'es';
+
 ---
-<div class="ribbon" aria-hidden="true">CAFÉ Y CHARLAS <span>·</span> BRUNCH SIN APURO <span>·</span> ALGO RICO, SIEMPRE <span>·</span> NOS VEMOS EN PANERA</div>
+<div class="ribbon" aria-hidden="true">{t(lang, "CAFÉ Y CHARLAS")} <span>·</span> {t(lang, "BRUNCH SIN APURO")} <span>·</span> {t(lang, "ALGO RICO, SIEMPRE")} <span>·</span> {t(lang, "NOS VEMOS EN PANERA")}</div>

@@ -1,5 +1,8 @@
 # Dirección
 
+## Selector de idioma
+Se conserva el mundo visual. El selector nativo details/summary de la cabecera presenta Español, English y Português con nombres completos y sin banderas ni flechas decorativas. Tiene controles de al menos 44 px y estado de idioma actual. En anchos de hasta 1000 px se integra al menú desplegable, evitando apretar la navegación en tablets. Conserva página, sucursal seleccionada y ancla; no fuerza redirecciones. English y português se renderizan al compilar con los mismos componentes, incluyendo filtros, diálogos, mensajes y accesibilidad. ARS identifica la moneda sin convertir importes. Las traducciones y los datos operativos requieren aprobación del cliente antes de producción.
+
 ## Páginas internas y footer compacto
 Extensión de la identidad existente, sin reemplazo visual. Inicio conserva portada con fotos superpuestas, selección de cuatro platos, accesos a reserva/carta por sucursal, acciones del mes, adelanto de eventos y neón. Carta tiene filtros y selección de local mediante ?sucursal=1 o 2. Sucursales reúne reservas, delivery y datos operativos pendientes. Eventos presenta modalidades, imagen de referencia y condiciones pendientes. Nosotros incorpora historia, valores propuestos, galería y equipo. FAQ agrupa doce consultas en cuatro temas. Layout, navegación activa, metadatos por página y acciones móviles compartidos. Los scripts de carta, carrusel y galería se inicializan solo donde existen sus elementos.
 

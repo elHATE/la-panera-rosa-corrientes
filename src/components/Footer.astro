@@ -1,18 +1,21 @@
 ---
+import { t } from '../i18n/index.js';
+const lang = Astro.props.lang || 'es';
+
 import { page } from '../lib/urls.js';
 ---
 <footer class="compact-footer">
   <div class="footer-main">
-    <a class="logo" href={page()} aria-label="La Panera Rosa, inicio"><span>La Panera</span><strong>ROSA</strong></a>
-    <p class="footer-message">Todo es más rico<br><em>con una pizca de rosa.</em></p>
-    <nav class="footer-quick" aria-label="Pie de página">
-      <a href={page('sucursales')}>Sucursales y horarios</a>
-      <a href={page('preguntas-frecuentes')}>Preguntas frecuentes</a>
-      <a href={page('preguntas-frecuentes') + '#medios-de-pago'}>Medios de pago</a>
-      <button data-action="empleo">Trabajá con nosotros</button>
-      <a href={page('sucursales') + '#contacto'}>Contacto</a>
-      <button data-action="redes">Nuestras redes</button>
+    <a class="logo" href={page('', lang)} aria-label={t(lang, "La Panera Rosa, inicio")}><span>{t(lang, "La Panera")}</span><strong>{t(lang, "ROSA")}</strong></a>
+    <p class="footer-message">{t(lang, "Todo es más rico")}<br><em>{t(lang, "con una pizca de rosa.")}</em></p>
+    <nav class="footer-quick" aria-label={t(lang, "Pie de página")}>
+      <a href={page('sucursales', lang)}>{t(lang, "Sucursales y horarios")}</a>
+      <a href={page('preguntas-frecuentes', lang)}>{t(lang, "Preguntas frecuentes")}</a>
+      <a href={page('preguntas-frecuentes', lang) + '#medios-de-pago'}>{t(lang, "Medios de pago")}</a>
+      <button data-action="empleo">{t(lang, "Trabajá con nosotros")}</button>
+      <a href={page('sucursales', lang) + '#contacto'}>{t(lang, "Contacto")}</a>
+      <button data-action="redes">{t(lang, "Nuestras redes")}</button>
     </nav>
   </div>
-  <div class="footer-bottom"><span>Corrientes Capital · Mockup de presentación</span><a href="https://lapanerarosa.myshopify.com/" target="_blank" rel="noopener">Fotografías de referencia</a></div>
+  <div class="footer-bottom"><span>{t(lang, "Corrientes Capital · Mockup de presentación")}</span><a href="https://lapanerarosa.myshopify.com/" target="_blank" rel="noopener">{t(lang, "Fotografías de referencia")}</a></div>
 </footer>

@@ -1,4 +1,7 @@
 ---
+import { t } from '../i18n/index.js';
+const lang = Astro.props.lang || 'es';
+
 import { asset } from '../lib/urls.js';
 ---
-<section id="nosotros" class="about"><div><h2>Un poquito de historia.<br><em>Mucho de nosotros.</em></h2><p>La Panera Rosa nació en Buenos Aires en 2013, con una propuesta que reúne sabores dulces y salados en un ambiente cálido y reconocible.</p><p>En Corrientes queremos que cada visita tenga su propio momento: esa charla que se alarga, el almuerzo que corta el día o una merienda que se vuelve plan.</p><a class="text-link" href="#galeria">Así se disfruta Panera</a></div><figure><img src={asset("frenchtoast.jpg")} alt="French toast con frutos rojos sobre un plato rosa" width="1333" height="2000" loading="lazy"><figcaption>Los pequeños momentos<br><em>también se celebran.</em></figcaption></figure></section>
+<section id="nosotros" class="about"><div><h2>{t(lang, "Un poquito de historia.")}<br><em>{t(lang, "Mucho de nosotros.")}</em></h2><p>{t(lang, "La Panera Rosa nació en Buenos Aires en 2013, con una propuesta que reúne sabores dulces y salados en un ambiente cálido y reconocible.")}</p><p>{t(lang, "En Corrientes queremos que cada visita tenga su propio momento: esa charla que se alarga, el almuerzo que corta el día o una merienda que se vuelve plan.")}</p><a class="text-link" href="#galeria">{t(lang, "Así se disfruta Panera")}</a></div><figure><img src={asset("frenchtoast.jpg")} alt={t(lang, "French toast con frutos rojos sobre un plato rosa")} width="1333" height="2000" loading="lazy"><figcaption>{t(lang, "Los pequeños momentos")}<br><em>{t(lang, "también se celebran.")}</em></figcaption></figure></section>

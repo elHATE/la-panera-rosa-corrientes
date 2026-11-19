@@ -1,8 +1,10 @@
+import { t } from '../i18n/index.js';
+const language = document.documentElement.dataset.locale || 'es';
 (()=>{
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const slides=[...document.querySelectorAll('.stack-photo')],stack=document.querySelector('#photo-stack');let current=0,startX=null;
  if(stack && slides.length){
- const names=['Momentos para compartir','Un antojo bien dulce','La mesa está servida'];
+ const names=['Momentos para compartir','Un antojo bien dulce','La mesa está servida'].map(key => t(language, key));
  function paint(){slides.forEach((slide,i)=>{const position=(i-current+slides.length)%slides.length;slide.dataset.position=position;slide.setAttribute('aria-hidden',String(position!==0));});const status=document.querySelector('#deck-status');status.replaceChildren();const count=document.createElement('span');count.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');status.append(count,document.createTextNode(names[current]));}
  function change(step){current=(current+step+slides.length)%slides.length;paint();}
  document.querySelector('#deck-prev').addEventListener('click',()=>change(-1));document.querySelector('#deck-next').addEventListener('click',()=>change(1));

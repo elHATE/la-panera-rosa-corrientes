@@ -1,0 +1,29 @@
+@layer components {
+  header nav { gap:22px; align-items:center }
+  .language-switcher { position:relative; border:0; margin-left:4px; flex-shrink:0 }
+  .language-switcher summary { display:flex; align-items:center; min-height:44px; padding:8px 12px; border:1px solid var(--control-line); border-radius:4px; font-size:13px; font-weight:400; list-style:none }
+  .language-switcher summary::-webkit-details-marker { display:none }
+  .language-switcher summary:hover { background:var(--pink) }
+  .language-switcher ul { position:absolute; z-index:30; right:0; top:calc(100% + 8px); min-width:156px; list-style:none; margin:0; padding:8px; border-radius:8px; background:var(--paper); box-shadow:0 10px 28px #562b382b }
+  header .language-switcher li a { display:flex; min-height:44px; padding:8px 12px; border:0; font-size:14px; border-radius:4px }
+  .language-switcher a[aria-current="true"] { background:var(--pink); font-weight:600 }
+  .language-switcher a:hover { background:#f5e6e5 }
+  .hero h1 { overflow-wrap:normal }
+  @media(max-width:1000px) {
+    header { position:relative; z-index:10 }
+    header>.button.small { display:none }
+    header nav { display:none }
+    .menu-toggle { display:flex; align-items:center; gap:10px; min-height:44px; padding:10px 14px; border:1px solid var(--control-line); border-radius:4px; background:transparent; font-size:14px }
+    .menu-toggle svg { stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round }
+    header[data-menu-open] nav { display:flex; position:absolute; top:calc(100% - 1px); left:6%; right:6%; flex-direction:column; align-items:stretch; gap:0; padding:12px 20px; background:var(--paper); border-radius:12px; box-shadow:0 16px 38px #562b382b; z-index:20 }
+    header nav>a { display:flex; min-height:48px; font-size:15px; border-bottom:1px solid var(--line) }
+    header[data-menu-open] nav .mobile-only { display:flex }
+    .language-switcher { margin:12px 0 0 }
+    .language-switcher summary { justify-content:flex-start; width:100%; font-size:14px }
+    .language-switcher ul { position:static; display:flex; flex-wrap:wrap; min-width:0; padding:8px 0 0; gap:4px; box-shadow:none }
+    header .language-switcher li a { font-size:13px; padding-inline:10px }
+  }
+  @media(max-width:680px) {
+    html[lang="pt-BR"] .hero-copy h1 { font-size:clamp(41px,11.4vw,54px) }
+  }
+}

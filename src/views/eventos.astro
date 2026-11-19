@@ -1,0 +1,19 @@
+---
+import { t } from '../i18n/index.js';
+const lang = Astro.props.lang || 'es';
+
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Events from '../components/Events.astro';
+import { asset, page } from '../lib/urls.js';
+---
+<SiteLayout lang={lang} title={t(lang, "Salón de eventos · La Panera Rosa Corrientes")} description={t(lang, "Una propuesta de presentación del salón de eventos: celebraciones, encuentros y consultas para organizar tu próximo festejo.")}>
+  <PageIntro lang={lang} title={t(lang, "Hay motivos")} accent={t(lang, "para celebrar.")} description={t(lang, "Un cumpleaños, un encuentro con tu equipo o una ocasión especial. Empecemos por imaginar ese momento juntos.")} />
+  <Events lang={lang} />
+  <section class="editorial-split">
+    <figure><img src={asset('ambiente.webp')} alt={t(lang, "Ambiente de referencia de la marca con mesas y sillones rosas")} width="1100" height="1375" loading="lazy" /><figcaption>{t(lang, "Imagen de ambiente de marca. Las fotografías del salón de Corrientes se incorporarán con el material del cliente.")}</figcaption></figure>
+    <div><h2>{t(lang, "Un encuentro")}<br><em>{t(lang, "a tu manera.")}</em></h2><p>{t(lang, "Esta es una muestra de cómo presentar las propuestas del salón. Las modalidades disponibles se definirán con el restaurante.")}</p><ul class="editorial-list"><li><h3>{t(lang, "Cumpleaños y celebraciones")}</h3><p>{t(lang, "Una ocasión para reunir a las personas que querés alrededor de una mesa especial.")}</p></li><li><h3>{t(lang, "Encuentros de equipo")}</h3><p>{t(lang, "Reuniones y momentos compartidos fuera de la rutina de trabajo.")}</p></li><li><h3>{t(lang, "Otras ocasiones")}</h3><p>{t(lang, "Contanos qué tenés en mente para consultar si el espacio se adapta a tu idea.")}</p></li></ul></div>
+  </section>
+  <section class="event-planning"><div><h2>{t(lang, "Los detalles")}<br><em>{t(lang, "hacen al festejo.")}</em></h2><p>{t(lang, "Antes de confirmar una reserva, el salón deberá informar estos puntos. No hay condiciones comerciales vigentes en esta presentación.")}</p><button class="button" data-action="evento">{t(lang, "Simular una consulta")}</button></div><dl><div><dt>{t(lang, "Capacidad y espacios")}</dt><dd>{t(lang, "A confirmar con el salón")}</dd></div><div><dt>{t(lang, "Propuesta gastronómica")}</dt><dd>{t(lang, "Opciones y precios por definir")}</dd></div><div><dt>{t(lang, "Servicios y equipamiento")}</dt><dd>{t(lang, "Consultar qué incluye cada propuesta")}</dd></div><div><dt>{t(lang, "Fechas y duración")}</dt><dd>{t(lang, "Sujetas a disponibilidad")}</dd></div><div><dt>{t(lang, "Seña, cancelación y cambios")}</dt><dd>{t(lang, "Políticas pendientes de validación")}</dd></div></dl></section>
+  <section class="route-cta"><h2>{t(lang, "¿Buscás una mesa")}<br><em>{t(lang, "para un plan más pequeño?")}</em></h2><a class="button" href={page('sucursales', lang)}>{t(lang, "Conocé las sucursales")}</a></section>
+</SiteLayout>
