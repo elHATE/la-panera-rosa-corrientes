@@ -1,0 +1,75 @@
+@layer components {
+  main>section.menu-page { padding-top:30px; padding-bottom:64px }
+  .menu-heading { display:grid; grid-template-columns:minmax(0,1fr) 285px; gap:10%; align-items:end; padding-bottom:30px }
+  .menu-heading .back-home { margin-bottom:18px }
+  .menu-heading h1 { font-size:clamp(44px,5.2vw,68px); line-height:1.05; text-wrap:balance }
+  .menu-heading>div>p { font-size:15px; line-height:1.65; color:var(--muted); max-width:48ch; margin-top:22px }
+  .menu-location { padding-bottom:4px }
+  .menu-location label { display:block; font-size:13px; margin-bottom:9px }
+  .menu-location select { background:var(--paper); border-color:var(--control-line); font-size:14px; min-height:48px }
+  .menu-location .text-link { margin-top:10px; color:var(--wine) }
+  .menu-caption { font-size:12px; line-height:1.65; color:var(--muted); max-width:none; padding:16px 0; border-top:1px solid var(--line) }
+  .menu-toolbar { display:grid; grid-template-columns:minmax(0,1fr) 220px; gap:30px; align-items:end; padding:14px 0 22px }
+  .menu-toolbar .search input { width:100%; background:#fffdf9; min-height:48px; font-size:15px }
+  .menu-sort { display:grid; gap:7px; min-width:0 }
+  .menu-sort>span { font-size:12px; color:var(--muted) }
+  .menu-sort select { background:#fffdf9; min-height:48px; border-color:var(--control-line); font-size:14px }
+  .menu-categories { display:flex; gap:8px; overflow-x:auto; border-bottom:1px solid var(--line); scrollbar-width:thin; scrollbar-color:var(--wine) var(--pink) }
+  .menu-categories button { display:flex; align-items:center; gap:10px; flex-shrink:0; min-height:48px; padding:12px 16px; border:0; border-bottom:2px solid transparent; background:transparent; font-size:14px; color:var(--muted) }
+  .menu-categories button[aria-pressed="true"] { color:var(--wine); border-bottom-color:var(--wine); font-weight:600 }
+  .menu-categories button:hover { color:var(--wine); background:#f5e6e580 }
+  .menu-categories button:focus-visible { outline-offset:-4px }
+  .menu-categories span { font-size:12px; font-variant-numeric:tabular-nums; font-weight:400 }
+  .menu-page .menu-status { margin:18px 0 20px }
+  .menu-page .menu-status p { font-size:13px; font-weight:400; color:var(--muted) }
+  .menu-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 48px }
+  .menu-dish { display:grid; grid-template-columns:minmax(125px,40%) minmax(0,1fr); gap:24px; padding-bottom:28px; border-bottom:1px solid var(--line); align-items:stretch; min-width:0 }
+  .menu-dish img { width:100%; height:230px; border-radius:12px; object-fit:cover }
+  .menu-dish .dish-info { display:flex; flex-direction:column; min-width:0; align-self:stretch; padding-top:7px }
+  .menu-dish h3 { margin:0 0 13px; font-size:29px; line-height:1.12; text-wrap:balance }
+  .menu-dish p { min-height:0; font-size:14px; line-height:1.65; color:var(--muted) }
+  .menu-dish .dish-bottom { border:0; padding-top:22px; margin-top:auto; display:block; min-height:0 }
+  .menu-dish .dish-bottom strong { display:block; font-size:18px; font-weight:600; line-height:1.4; white-space:nowrap }
+  .menu-dish .dish-bottom span { display:block; margin-top:3px; font-size:11px }
+  .menu-diet-note { margin-top:34px; padding:5px 0; border-bottom:1px solid var(--line) }
+  .menu-diet-note summary { font-size:14px; font-weight:400 }
+  .menu-diet-note p { font-size:14px; line-height:1.7; max-width:75ch; color:var(--muted) }
+  .menu-page .empty-state { padding:32px; background:var(--pink); margin-block:10px 30px }
+  .menu-page .empty-state h2 { font-size:32px; margin-bottom:14px }
+  @media(max-width:1050px) {
+    .menu-heading { gap:6%; grid-template-columns:minmax(0,1fr) 270px }
+    .menu-results { grid-template-columns:1fr; gap:28px }
+    .menu-dish { grid-template-columns:190px minmax(0,1fr); gap:28px }
+    .menu-dish img { height:215px }
+    .menu-dish p { max-width:48ch }
+  }
+  @media(max-width:680px) {
+    main>section.menu-page { padding-top:20px; padding-bottom:45px }
+    .menu-heading { grid-template-columns:1fr; gap:25px; padding-bottom:12px }
+    .menu-heading .back-home { margin-bottom:14px }
+    .menu-heading h1 { font-size:clamp(39px,10.5vw,54px) }
+    .menu-heading>div>p { font-size:14px; margin-top:18px }
+    .menu-location .text-link { margin-top:4px }
+    .menu-caption { font-size:12px; padding-block:13px }
+    .menu-toolbar { grid-template-columns:1fr; gap:14px; padding:10px 0 18px }
+    .menu-sort { grid-template-columns:1fr minmax(0,190px); align-items:center; gap:12px }
+    .menu-categories { gap:0 }
+    .menu-categories button { padding-inline:12px; gap:7px; font-size:13px }
+    .menu-page .menu-status { flex-direction:row; gap:12px; align-items:center; margin:15px 0 22px }
+    .menu-page .menu-status p { font-size:12px }
+    .menu-page .menu-status .text-link { font-size:12px; text-align:right; flex-shrink:0 }
+    .menu-results { gap:24px }
+    .menu-dish { grid-template-columns:110px minmax(0,1fr); gap:18px; padding-bottom:24px }
+    .menu-dish img { height:155px; border-radius:10px }
+    .menu-dish .dish-info { padding-top:0 }
+    .menu-dish h3 { font-size:25px; margin-bottom:10px }
+    .menu-dish p { font-size:13px; line-height:1.55 }
+    .menu-dish .dish-bottom { padding-top:14px }
+    .menu-dish .dish-bottom strong { font-size:16px }
+    .menu-diet-note { margin-top:26px }
+    .menu-diet-note summary { font-size:13px }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .menu-categories button { transition:color 150ms,background-color 150ms,border-color 150ms }
+  }
+}

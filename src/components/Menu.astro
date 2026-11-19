@@ -1,10 +1,26 @@
 ---
 import { t } from '../i18n/index.js';
-const lang = Astro.props.lang || 'es';
-
-import { getDishes } from '../data/menu.js';
+import { page } from '../lib/urls.js';
+import { getDishes, categories } from '../data/menu.js';
 import DishCard from './DishCard.astro';
-
+const lang = Astro.props.lang || 'es';
 const dishes = getDishes(lang);
 ---
-<section id="carta"><div class="section-heading"><h2>{t(lang, "¿Dulce, salado")}<br><em>{t(lang, "o un poco de todo?")}</em></h2><div class="menu-intro"><p>{t(lang, "Hay antojos para cada momento del día.")}<br>{t(lang, "Elegí tu local y descubrí qué te tienta.")}</p><label for="menu-local">{t(lang, "Estás viendo la carta de")}</label><select id="menu-local"><option value="1">{t(lang, "Corrientes · Sucursal 1")}</option><option value="2">{t(lang, "Corrientes · Sucursal 2")}</option></select></div></div><div class="menu-tools"><div class="filters" aria-label={t(lang, "Categorías de la carta")}><button data-filter="all" aria-pressed="true">{t(lang, "Todo para disfrutar")}</button><button data-filter="dulce" aria-pressed="false">{t(lang, "Desayunos y meriendas")}</button><button data-filter="salado" aria-pressed="false">{t(lang, "Almuerzos y cenas")}</button></div><label class="search"><span class="search-label">{t(lang, "Buscá en la carta")}</span><input id="search" type="search" placeholder={t(lang, "Buscá tu próximo antojo")}></label></div><div class="menu-status flex"><p id="menu-status" role="status" aria-live="polite" aria-atomic="true">{t(lang, "4 opciones de ejemplo · Sucursal 1")}</p><button id="reset-menu" class="text-link" hidden>{t(lang, "Restablecer carta")}</button></div><p class="demo-note">{t(lang, "Carta ilustrativa compartida entre las dos sucursales. Los precios de ejemplo están en ARS.")}</p><div id="dishes" class="dishes grid grid-cols-4 max-[1000px]:grid-cols-2">{dishes.map(dish => <DishCard lang={lang} dish={dish} />)}</div><div id="empty" class="empty-state" hidden><h3>{t(lang, "No encontramos ese antojo.")}</h3><p>{t(lang, "Probá con otra palabra o volvé a ver todas las opciones.")}</p><button id="clear-filters" class="button">{t(lang, "Limpiar búsqueda y filtros")}</button></div><p class="fine diet">{t(lang, "¿Buscás opciones vegetarianas, veganas o sin TACC? En la carta final podrás filtrarlas con información validada por cada local.")}</p></section>
+<section id="carta" class="menu-page">
+  <div class="menu-heading">
+    <div><a class="back-home" href={page('', lang)}>{t(lang, 'Inicio')}</a><h1>{t(lang, 'La carta.')}<br><em>{t(lang, 'Tu próximo antojo.')}</em></h1><p>{t(lang, 'Algo dulce, un brunch sin apuro o una pausa para almorzar. Encontrá lo que te tienta hoy.')}</p></div>
+    <div class="menu-location"><label for="menu-local">{t(lang, 'Elegí dónde vas a disfrutarlo')}</label><select id="menu-local"><option value="1">{t(lang, 'Corrientes · Sucursal 1')}</option><option value="2">{t(lang, 'Corrientes · Sucursal 2')}</option></select><button class="text-link" data-action="reserva">{t(lang, 'Reservar en este local')}</button></div>
+  </div>
+  <p class="menu-caption">{t(lang, 'Carta de ejemplo · Precios en pesos argentinos (ARS) · Disponibilidad a confirmar por sucursal.')}</p>
+  <div class="menu-toolbar">
+    <label class="search"><span class="search-label">{t(lang, 'Buscá en la carta')}</span><input id="search" type="search" placeholder={t(lang, 'Buscá por plato o ingrediente')} autocomplete="off" /></label>
+    <label class="menu-sort"><span>{t(lang, 'Ordenar por')}</span><select id="menu-sort"><option value="featured">{t(lang, 'Orden de la carta')}</option><option value="price-asc">{t(lang, 'Menor precio')}</option><option value="price-desc">{t(lang, 'Mayor precio')}</option></select></label>
+  </div>
+  <div class="menu-categories" role="group" aria-label={t(lang, 'Categorías de la carta')}>
+    {categories.map(category => <button type="button" data-filter={category.id} aria-pressed={category.id === 'all' ? 'true' : 'false'}>{t(lang, category.label)}<span aria-hidden="true">{category.id === 'all' ? dishes.length : dishes.filter(dish => dish.cat === category.id).length}</span></button>)}
+  </div>
+  <div class="menu-status"><p id="menu-status" role="status" aria-live="polite" aria-atomic="true">{t(lang, '4 opciones de ejemplo · Sucursal 1')}</p><button id="reset-menu" class="text-link" hidden>{t(lang, 'Restablecer carta')}</button></div>
+  <div id="dishes" class="menu-results">{dishes.map(dish => <DishCard lang={lang} dish={dish} variant="menu" />)}</div>
+  <div id="empty" class="empty-state" hidden><h2>{t(lang, 'No encontramos ese antojo.')}</h2><p>{t(lang, 'Probá con otra palabra o volvé a ver todas las opciones.')}</p><button id="clear-filters" class="button">{t(lang, 'Limpiar búsqueda y filtros')}</button></div>
+  <details class="menu-diet-note"><summary>{t(lang, '¿Opciones vegetarianas, veganas o sin TACC?')}</summary><p>{t(lang, 'Las identificaremos en la carta definitiva con información validada por cada local. Consultá ingredientes, alérgenos y preparación con el restaurante antes de elegir.')}</p></details>
+</section>

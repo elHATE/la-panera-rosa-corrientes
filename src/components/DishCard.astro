@@ -3,11 +3,13 @@ import { t, formatPrice } from '../i18n/index.js';
 const lang = Astro.props.lang || 'es';
 
 import { asset } from '../lib/urls.js';
-const { dish } = Astro.props;
+const { dish, variant = 'preview' } = Astro.props;
 ---
-<article class="dish min-w-0">
+<article class:list={['dish', 'min-w-0', {'menu-dish': variant === 'menu'}]} data-dish-id={dish.id}>
   <img class="block w-full object-cover" src={asset(dish.image)} alt={dish.name + ', ' + t(lang, 'fotografía de referencia de marca')} width="1333" height="2000" loading="lazy" />
-  <h3>{dish.name}</h3>
-  <p>{dish.desc}</p>
-  <div class="dish-bottom"><strong>{formatPrice(dish.price, lang)}</strong><span>{t(lang, "Precio ilustrativo")}</span></div>
+  <div class="dish-info">
+    <h3>{dish.name}</h3>
+    <p>{dish.desc}</p>
+    <div class="dish-bottom"><strong>{formatPrice(dish.price, lang)}</strong><span>{t(lang, "Precio ilustrativo")}</span></div>
+  </div>
 </article>

@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 24
           package-manager: npm@10.9.9
-          build-cmd: npm run build && npm run verify
+            build-cmd: npm run test:menu && npm run build && npm run verify
 
   deploy:
     needs: build

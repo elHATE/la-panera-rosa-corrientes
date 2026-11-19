@@ -4,6 +4,7 @@
 @import "./design.css";
 @import "./pages.css";
 @import "./languages.css";
+@import "./menu.css";
 @import "tailwindcss/utilities.css" layer(utilities) source("../");
 @theme {
   --color-paper: #fffaf5;

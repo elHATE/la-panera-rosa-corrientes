@@ -3,10 +3,8 @@ import { t } from '../i18n/index.js';
 const lang = Astro.props.lang || 'es';
 
 import SiteLayout from '../layouts/SiteLayout.astro';
-import PageIntro from '../components/PageIntro.astro';
 import Menu from '../components/Menu.astro';
 ---
 <SiteLayout lang={lang} title={t(lang, "La carta · La Panera Rosa Corrientes")} description={t(lang, "Explorá la carta de ejemplo por sucursal: desayunos, meriendas y platos para compartir.")}>
-  <PageIntro lang={lang} title={t(lang, "Para cada antojo,")} accent={t(lang, "una pizca de rosa.")} description={t(lang, "Elegí tu sucursal, buscá algo rico y encontrá el plan para hoy. Carta de muestra con precios ilustrativos en pesos argentinos.")} />
   <Menu lang={lang} />
 </SiteLayout>

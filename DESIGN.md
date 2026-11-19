@@ -1,5 +1,8 @@
 # Dirección
 
+## Carta con lectura de menú
+La carta reemplaza las dos introducciones repetidas por una cabecera con título, local y acceso a reserva. Categorías con conteos reales del catálogo ilustrativo: Toda la carta, Brunch, Dulce y Salado. Búsqueda por nombre o descripción, orden original y precio ascendente/descendente, conteo anunciado y acción de restablecer. Composición de dos columnas con filas de fotografía y texto en escritorio; una columna en tablet y móvil. Las fotografías del inicio conservan su composición anterior. Los platos se renderizan una vez y la búsqueda oculta/reordena esos mismos nodos. Se evitan etiquetas alimentarias sin validar y se ofrece una aclaración desplegable. Precios en ARS y traducciones en los tres idiomas. No se agregan productos, precios, fotografías ni servicios comerciales.
+
 ## Selector de idioma
 Se conserva el mundo visual. El selector nativo details/summary se ubica en el extremo derecho de la franja superior, fuera de la navegación principal. El disparador muestra ES, EN o PT en texto pequeño, sin borde ni fondo propio; el desplegable ofrece Español, English y Português con nombres completos. La etiqueta accesible identifica el idioma actual y el control conserva al menos 44 px. Esta ubicación se mantiene también en móvil, sin mezclar idiomas y páginas en el menú. Conserva página, sucursal seleccionada y ancla; no fuerza redirecciones. English y português se renderizan al compilar con los mismos componentes, incluyendo filtros, diálogos, mensajes y accesibilidad. ARS identifica la moneda sin convertir importes. Las traducciones y los datos operativos requieren aprobación del cliente antes de producción.
 
