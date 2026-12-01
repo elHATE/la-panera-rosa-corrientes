@@ -1,9 +1,9 @@
 ---
 import { t } from '../i18n/index.js';
 import { asset } from '../lib/urls.js';
-const { title, accent, description, lang = 'es', image, imageAlt = '', eyebrow, compact = false } = Astro.props;
+const { title, accent, description, lang = 'es', image, imageAlt = '', eyebrow } = Astro.props;
 ---
-<section class:list={['page-intro', 'internal-intro', {'intro-with-photo': !!image, 'intro-compact': compact}]}>
+<section class:list={['page-intro', 'internal-intro', {'intro-with-photo': !!image}]}>
   <div class="intro-copy">
     {eyebrow && <p class="section-kicker">{eyebrow}</p>}
     <h1>{title}<br /><em>{accent}</em></h1>
