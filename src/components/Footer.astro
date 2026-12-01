@@ -1,6 +1,7 @@
 ---
 import { t } from '../i18n/index.js';
 import { socialLinks } from '../data/social.js';
+import SocialIcon from './SocialIcon.astro';
 const lang = Astro.props.lang || 'es';
 
 import { page } from '../lib/urls.js';
@@ -9,7 +10,7 @@ import { page } from '../lib/urls.js';
   <div class="footer-main">
     <div class="footer-brand">
       <a class="logo" href={page('', lang)} aria-label={t(lang, "La Panera Rosa, inicio")}><span>{t(lang, "La Panera")}</span><strong>{t(lang, "ROSA")}</strong></a>
-      <div class="footer-social" role="group" aria-label={t(lang, 'Nuestras redes')}>{socialLinks.map(social => <a href={social.url} target="_blank" rel="noopener noreferrer">{social.name}</a>)}</div>
+      <div class="footer-social" role="group" aria-label={t(lang, 'Nuestras redes')}>{socialLinks.map(social => <a href={social.url} target="_blank" rel="noopener noreferrer" aria-label={`${social.name} · ${social.handle}`} title={`${social.name} · ${social.handle}`}><SocialIcon name={social.name} /></a>)}</div>
     </div>
     <p class="footer-message">{t(lang, "Todo es más rico")}<br><em>{t(lang, "con una pizca de rosa.")}</em></p>
     <nav class="footer-quick" aria-label={t(lang, "Pie de página")}>
