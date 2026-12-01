@@ -1,6 +1,10 @@
 /* The same table, five distinct journeys. Scoped to internal pages and shared intros. */
 @layer components {
  body:not([data-page="inicio"]) main { background:var(--rose-light); }
+ body[data-page="eventos"] .internal-intro + .events-photo { margin-block-start:64px; }
+ @media(max-width:680px) {
+  body[data-page="eventos"] .internal-intro + .events-photo { margin-block-start:32px; }
+ }
  main>section.internal-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.7fr); gap:8%; align-items:center; padding-block:58px; background:var(--rose-light); position:relative; overflow:hidden; isolation:isolate; }
  .internal-intro::after { content:''; position:absolute; left:0; right:0; bottom:0; height:5px; background:radial-gradient(circle,#d4677e70 1.5px,transparent 2px) 0 0/18px 5px; }
  .intro-copy { position:relative; z-index:1; min-width:0; }
