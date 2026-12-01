@@ -1,4 +1,14 @@
 @layer components {
+  .site-header { padding-block:12px; }
+  @media(min-width:1001px) {
+    .site-header { display:grid; grid-template-columns:auto minmax(0,1fr) auto; column-gap:32px; padding-inline:max(5%,calc((100% - 1440px)/2)); }
+    .site-header nav { justify-self:center; gap:clamp(24px,2.3vw,44px); }
+    .site-header nav>a { display:inline-flex; align-items:center; min-height:48px; padding:10px 3px; font-size:clamp(15px,1.1vw,17px); font-weight:600; line-height:1.4; }
+    .site-header>.button.small { justify-self:end; padding:13px 22px; font-size:14px; }
+  }
+  @media(max-width:1000px) {
+    .site-header nav>a { min-height:52px; font-size:17px; }
+  }
   .logo .brand-region { margin-top:7px; padding-left:.24em; font:600 10px/1.2 var(--font-body); letter-spacing:.24em; }
   .utility-controls { display:flex; align-items:center; gap:12px; }
   .music-control { display:flex; align-items:center; }
@@ -12,6 +22,7 @@
   .compact-footer .footer-social a:hover { background:var(--wine); color:white; }
   .dialog-channels a { display:block; padding:10px 0; text-decoration:underline; text-underline-offset:4px; }
   @media(max-width:680px) {
+    .site-header { padding-block:14px; }
     .utility-controls { gap:6px; }
     .logo .brand-region { font-size:9px; margin-top:6px; }
     .footer-social { margin-top:12px; }

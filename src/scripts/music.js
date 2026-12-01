@@ -5,10 +5,10 @@ if (root) {
   const label = root.querySelector('[data-music-label]');
   const status = root.querySelector('[data-music-status]');
   const key = 'panera_music_session';
-  let pending = false, enabled = false, savedTime = 0;
+  let pending = false, enabled = true, savedTime = 0;
   try {
     const saved = JSON.parse(sessionStorage.getItem(key) || '{}');
-    enabled = saved.enabled === true;
+    enabled = saved.enabled !== false;
     savedTime = Number.isFinite(saved.time) && saved.time >= 0 ? saved.time : 0;
   } catch { /* Music also works without storage. */ }
   const save = () => { try { sessionStorage.setItem(key, JSON.stringify({ enabled, time: audio.currentTime || 0 })); } catch {} };
@@ -23,12 +23,17 @@ if (root) {
   }, { once: true });
   audio.addEventListener('play', render);
   audio.addEventListener('pause', render);
-  const play = async () => {
+  const play = async (automatic = false) => {
     if (pending) return;
-    pending = true; button.disabled = true; status.textContent = '';
+    pending = true; enabled = true; button.disabled = true; status.textContent = '';
     if (!audio.hasAttribute('src')) audio.src = audio.dataset.src;
     try { await audio.play(); enabled = true; save(); }
-    catch { enabled = false; status.textContent = root.dataset.error; save(); }
+    catch {
+      // An autoplay denial is not the visitor choosing to switch the music off.
+      // Keep the actual paused state visible, and allow a manual retry.
+      if (!automatic) status.textContent = root.dataset.error;
+      save();
+    }
     finally { pending = false; button.disabled = false; render(); }
   };
   button.addEventListener('click', () => {
@@ -37,7 +42,7 @@ if (root) {
     else { enabled = false; audio.pause(); save(); }
   });
   window.addEventListener('pagehide', save);
-  // Resume only after the visitor explicitly opted in on another page of this tab.
-  // Browsers may require another press after navigation; a rejected play stays off.
-  if (enabled) void play();
+  // Start by default where browser policy permits; respect an explicit pause in this tab.
+  // A browser that denies audible autoplay leaves the music button ready to activate.
+  if (enabled) void play(true);
 }

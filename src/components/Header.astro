@@ -10,7 +10,7 @@ const links = [['carta', 'Carta'], ['sucursales', 'Sucursales'], ['eventos', 'Ev
   <p>{t(lang, 'Vista de presentación · Contenidos de ejemplo · Reservas y compras simuladas')}</p>
   <div class="utility-controls"><MusicControl lang={lang} /><LanguageSwitcher lang={lang} /></div>
 </div>
-<header>
+<header class="site-header">
   <a class="logo" href={page('', lang)} aria-label={t(lang, 'La Panera Rosa, inicio').replace('La Panera Rosa', 'La Panera Rosa NEA')}><span>La Panera</span><strong>ROSA</strong><small class="brand-region">NEA</small></a>
   <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">{t(lang, 'Menú')} <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
   <nav id="main-nav" aria-label={t(lang, 'Principal')}>

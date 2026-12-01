@@ -22,22 +22,23 @@ function harness(saved = null, blocked = false, rejected = false) {
   return { audio, button, label, status, attrs, window, calls: () => calls, stored: () => stored, click: () => button.dispatchEvent(new Event('click')) };
 }
 const settle = () => new Promise(resolve => setImmediate(resolve));
-test('first visit loads no audio; explicit play and pause preserve choice', async () => {
-  const h = harness(); assert.equal(h.calls(), 0); assert.equal(h.audio.src, undefined);
-  h.click(); await settle(); assert.equal(h.calls(), 1); assert.equal(h.audio.volume, .18);
+test('first visit attempts quiet autoplay; explicit pause preserves choice', async () => {
+  const h = harness(); await settle(); assert.equal(h.calls(), 1); assert.equal(h.audio.volume, .18);
   assert.equal(h.attrs['aria-label'], 'Pausar música');
   h.audio.currentTime = 12; h.click();
   assert.deepEqual(JSON.parse(h.stored()), { enabled: false, time: 12 });
   assert.equal(h.attrs['aria-label'], 'Activar música');
 });
-test('only an explicit prior opt-in resumes on another page', async () => {
+test('an explicit pause suppresses autoplay on another page; enabled playback resumes', async () => {
   const off = harness(JSON.stringify({ enabled: false, time: 12 })); assert.equal(off.calls(), 0);
   const on = harness(JSON.stringify({ enabled: true, time: 12 })); await settle();
   assert.equal(on.calls(), 1); on.audio.dispatchEvent(new Event('loadedmetadata')); assert.equal(on.audio.currentTime, 12);
   on.audio.currentTime = 15; on.window.dispatchEvent(new Event('pagehide')); assert.equal(JSON.parse(on.stored()).time, 15);
 });
 test('browser rejection and unavailable storage leave the control usable', async () => {
-  const failed = harness(null, false, true); failed.click(); await settle();
+  const failed = harness(null, false, true); await settle();
+  assert.equal(failed.status.textContent, ''); assert.equal(JSON.parse(failed.stored()).enabled, true);
+  assert.equal(failed.attrs['aria-label'], 'Activar música'); failed.click(); await settle();
   assert.equal(failed.button.disabled, false); assert.equal(failed.audio.paused, true); assert.equal(failed.status.textContent, 'Error');
-  const blocked = harness('broken', true); blocked.click(); await settle(); assert.equal(blocked.audio.paused, false);
+  const blocked = harness('broken', true); await settle(); assert.equal(blocked.audio.paused, false);
 });
