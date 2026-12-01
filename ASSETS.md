@@ -8,3 +8,6 @@ Origen: sitio de referencia aportado por el usuario, https://lapanerarosa.myshop
 - assets/frenchtoast.jpg: https://lapanerarosa.myshopify.com/cdn/shop/t/2/assets/panera-plato-frenchtoast.jpg?v=140801834945562253121794533506
 - assets/milanesa.jpg: https://lapanerarosa.myshopify.com/cdn/shop/t/2/assets/panera-plato-mesa-milanesa.jpg?v=80614444685428352051794533507
 - assets/waffle.jpg: https://lapanerarosa.myshopify.com/cdn/shop/t/2/assets/panera-plato-waffle-roll.jpg?v=181286479496506685941794533515
+
+## Fuentes de la referencia
+Nunito Semibold, Inter Regular/Semibold/Bold y Playfair Display Italic descargadas de Google Fonts. Archivos en src/assets/fonts; licencias OFL individuales incluidas. Son las tipografías activas de esta revisión. Referencia visual y tipográfica: https://lapanerarosa.myshopify.com/.

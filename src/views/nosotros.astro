@@ -6,11 +6,30 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import About from '../components/About.astro';
 import Gallery from '../components/Gallery.astro';
+import { asset } from '../lib/urls.js';
+const values = [
+  { title: 'El encuentro', description: 'Una pausa para conversar, compartir y disfrutar de estar juntos.', image: 'ambiente.webp', alt: 'Un interior con mesas de madera y sillones rosas', kind: 'encuentro' },
+  { title: 'Los pequeños detalles', description: 'La vajilla, los colores y los sabores como parte de una misma experiencia.', image: 'redvelvet.webp', alt: 'Una porción de torta red velvet', kind: 'detalles' },
+  { title: 'Un momento propio', description: 'Desayunos, almuerzos y meriendas que encuentran su lugar en tu día.', image: 'waffle.jpg', alt: 'Waffle y pastelería para una merienda', kind: 'momento' },
+];
 ---
 <SiteLayout lang={lang} title={t(lang, "Nosotros · La Panera Rosa Corrientes")} description={t(lang, "Historia, identidad y momentos de La Panera Rosa. Una propuesta para contar la experiencia de las sucursales de Corrientes.")}>
-  <PageIntro lang={lang} title={t(lang, "Una mesa rosa.")} accent={t(lang, "Muchas historias.")} description={t(lang, "Nos gustan los encuentros que empiezan con algo rico y terminan con ganas de volver. Este es el espacio para contar nuestra historia.")} />
+  <PageIntro lang={lang} eyebrow={t(lang, 'Nosotros')} image="sandwich.webp" imageAlt={t(lang, 'Un sándwich servido con bebida en una mesa rosa')}  title={t(lang, "Una mesa rosa.")} accent={t(lang, "Muchas historias.")} description={t(lang, "Nos gustan los encuentros que empiezan con algo rico y terminan con ganas de volver. Este es el espacio para contar nuestra historia.")} />
   <About lang={lang} />
-  <section class="values-section"><div class="section-heading"><h2>{t(lang, "Lo que queremos")}<br><em>{t(lang, "poner sobre la mesa.")}</em></h2><p>{t(lang, "Una propuesta de valores para esta presentación, a validar con el equipo de Corrientes.")}</p></div><div class="values-grid"><article><h3>{t(lang, "El encuentro")}</h3><p>{t(lang, "Una pausa para conversar, compartir y disfrutar de estar juntos.")}</p></article><article><h3>{t(lang, "Los pequeños detalles")}</h3><p>{t(lang, "La vajilla, los colores y los sabores como parte de una misma experiencia.")}</p></article><article><h3>{t(lang, "Un momento propio")}</h3><p>{t(lang, "Desayunos, almuerzos y meriendas que encuentran su lugar en tu día.")}</p></article></div></section>
+  <section class="values-section">
+    <div class="section-heading"><h2>{t(lang, "Lo que queremos")}<br /><em>{t(lang, "poner sobre la mesa.")}</em></h2><p>{t(lang, "Una propuesta de valores para esta presentación, a validar con el equipo de Corrientes.")}</p></div>
+    <div class="values-grid values-photo-grid">
+      {values.map(value => {
+        const words = t(lang, value.title).split(' ');
+        const accent = words.pop();
+        return <article class:list={['value-photo-card', 'value-' + value.kind]}>
+          <figure class="value-photo"><img src={asset(value.image)} alt={t(lang, value.alt)} width="1100" height="1375" loading="lazy" /></figure>
+          <div class="value-story"><h3>{words.join(' ')} <em>{accent}</em></h3><p>{t(lang, value.description)}</p></div>
+        </article>;
+      })}
+    </div>
+    <p class="values-photo-note">{t(lang, 'Fotografías de referencia de marca.')}</p>
+  </section>
   <Gallery lang={lang} />
   <section class="team-section"><h2>{t(lang, "Detrás de cada mesa,")}<br><em>{t(lang, "hay un equipo.")}</em></h2><div><p>{t(lang, "Acá conoceremos a las personas y los espacios de trabajo de las dos sucursales. Sumaremos sus historias y fotografías con el material del restaurante.")}</p><button class="text-link" data-action="empleo">{t(lang, "Trabajá con nosotros")}</button></div></section>
 </SiteLayout>

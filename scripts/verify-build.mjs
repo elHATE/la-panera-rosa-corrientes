@@ -34,7 +34,7 @@ for (const { route, lang, key } of definitions) {
   assert.ok(html.includes('Astro v'), `Astro generator missing on ${route}`);
   assert.ok(html.includes('aria-labelledby="dialog-title"'), `Accessible dialog missing on ${route}`);
   const cardCount = (html.match(/<article class="dish /g) || []).length;
-  assert.equal(cardCount, ['', 'carta'].includes(key) ? 4 : 0, `Unexpected menu rendering on ${route}`);
+  assert.equal(cardCount, key === '' ? 3 : key === 'carta' ? 4 : 0, `Unexpected menu rendering on ${route}`);
   const currentUrl = new URL(`${base}${route ? route + '/' : ''}`, 'https://verify.invalid');
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const raw = match[1];
@@ -59,7 +59,7 @@ const cssFiles = fs.readdirSync(path.join(directory, '_astro')).filter(file => f
 assert.ok(cssFiles.length, 'No compiled stylesheet');
 const css = cssFiles.map(file => fs.readFileSync(path.join(directory, '_astro', file), 'utf8')).join('\n');
 assert.ok(css.includes('tailwindcss'), 'Tailwind compilation marker missing');
-assert.ok(css.includes('.bg-paper') && css.includes('.grid-cols-4'), 'Expected Tailwind theme/utilities not compiled');
+assert.ok(css.includes('.bg-paper') && css.includes('.flavor-selection'), 'Expected Tailwind theme/utilities not compiled');
 assert.ok(css.includes('.stack-photo') && css.includes('.neon-section'), 'Custom visual effects missing');
 assert.ok(css.includes('prefers-reduced-motion'), 'Reduced motion styling missing');
-console.log(JSON.stringify({output: 'static', base, routes: routes.length, internalLinks, anchors: 'ok', assetReferences: 'ok', initialMenuCards: 4, tailwind: 'compiled', customEffects: 'present'}));
+console.log(JSON.stringify({output: 'static', base, routes: routes.length, internalLinks, anchors: 'ok', assetReferences: 'ok', homeHighlights: 3, initialMenuCards: 4, tailwind: 'compiled', customEffects: 'present'}));

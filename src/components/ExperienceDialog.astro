@@ -1,6 +1,19 @@
 ---
 import { t } from '../i18n/index.js';
 const lang = Astro.props.lang || 'es';
-
 ---
-<dialog id="experience" aria-labelledby="dialog-title" aria-describedby="dialog-description"><button id="close-dialog" class="close" aria-label={t(lang, "Cerrar ventana")}>×</button><div id="dialog-content"></div></dialog>
+<dialog id="experience" class="experience-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description dialog-demo-note">
+  <button id="close-dialog" class="close" type="button" aria-label={t(lang, 'Cerrar ventana')}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+  <div class="dialog-shell">
+    <aside class="dialog-visual" aria-hidden="true">
+      <img id="dialog-image" alt="" width="1100" height="1375" />
+      <div class="dialog-visual-copy"><span id="dialog-visual-label"></span><p>{t(lang, 'Siempre hay un buen motivo.')}</p></div>
+      <div class="gift-preview"><span>La Panera Rosa</span><strong>Gift card</strong><p>{t(lang, 'Un regalo con una pizca de rosa.')}</p><small>{t(lang, 'Ejemplo visual')}</small></div>
+    </aside>
+    <div class="dialog-panel">
+      <div class="dialog-header"><p id="dialog-eyebrow" class="dialog-eyebrow"></p><h2 id="dialog-title" tabindex="-1"></h2><p id="dialog-description"></p></div>
+      <div id="dialog-content"></div>
+      <p id="dialog-demo-note" class="dialog-demo-note">{t(lang, 'Simulación del sitio: no se envían consultas ni se realizan compras.')}</p>
+    </div>
+  </div>
+</dialog>

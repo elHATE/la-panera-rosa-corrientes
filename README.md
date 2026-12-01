@@ -1,5 +1,13 @@
 # La Panera Rosa · Corrientes
 
+## Revisión visual local
+
+Los cambios aprobados incluyen portada, páginas internas, tarjetas fotográficas de valores y ocho recorridos de modal. La identidad usa Nunito, Inter y Playfair Display Italic, con fuentes incluidas y licencias OFL. El inicio presenta tres platos destacados; la carta conserva cuatro productos ilustrativos.
+
+Los modales siguen siendo simulaciones: no envían consultas, pedidos, postulaciones ni pagos. Reservas y eventos permiten revisar y editar un resumen sin perder los datos.
+
+Esta revisión está guardada en una rama local. No se realizó push ni publicación. Para revisarla se requiere Node compatible con el proyecto y ejecutar los comandos de Desarrollo que figuran más abajo.
+
 ## Idiomas
 
 Español, inglés y portugués de Brasil. Astro genera 18 páginas estáticas, sin servicio de traducción en el navegador. Los textos en inglés y portugués son una propuesta para revisión del cliente antes de la publicación definitiva.

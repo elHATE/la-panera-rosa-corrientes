@@ -10,23 +10,36 @@ import Moments from '../components/Moments.astro';
 import Events from '../components/Events.astro';
 import Neon from '../components/Neon.astro';
 import { getDishes } from '../data/menu.js';
-import { page } from '../lib/urls.js';
+import { page, asset } from '../lib/urls.js';
 
-const dishes = getDishes(lang);
+const menu = getDishes(lang);
+const dishes = ['french-toast', 'brunch', 'almuerzo'].map(id => menu.find(dish => dish.id === id));
 ---
 <SiteLayout lang={lang}>
   <Hero lang={lang} /><Highlights lang={lang} />
-  <section class="home-locations" id="locales">
-    <div><h2>{t(lang, "¿Dónde nos")}<br><em>{t(lang, "encontramos?")}</em></h2><p>{t(lang, "Dos sucursales en Corrientes Capital.")}<br>{t(lang, "Elegí tu próxima mesa.")}</p></div>
-    <div class="branch-shortcuts">
-      {[1, 2].map(n => <article><h3>{t(lang, 'Sucursal {n}', {n})}</h3><div><a class="button" href={page('sucursales', lang) + '#sucursal-' + n}>{t(lang, 'Reservar en sucursal {n}', {n})}</a><a class="text-link" href={page('carta', lang) + '?sucursal=' + n}>{t(lang, 'Ver carta de sucursal {n}', {n})}</a></div></article>)}
-      <a class="text-link" href={page('sucursales', lang)}>{t(lang, "Direcciones, horarios y delivery")}</a>
-    </div>
-  </section>
-  <section id="sabores">
-    <div class="section-heading"><h2>{t(lang, "Un primer antojo.")}<br><em>{t(lang, "Y mucho por descubrir.")}</em></h2><div class="section-aside"><p>{t(lang, "De la primera taza a la última cucharada. Una muestra de nuestra carta.")}</p><a class="text-link" href={page('carta', lang)}>{t(lang, "Explorá la carta completa")}</a></div></div>
-    <div class="dishes grid grid-cols-4 max-[1000px]:grid-cols-2">{dishes.map(dish => <DishCard lang={lang} dish={dish} />)}</div>
+  <section id="sabores" class="home-flavors">
+    <div class="section-heading"><div><p class="section-kicker">{t(lang, "La carta, un pequeño adelanto")}</p><h2>{t(lang, "El antojo")}<br><em>{t(lang, "empieza acá.")}</em></h2></div><div class="section-aside"><p>{t(lang, "De la primera taza a la última cucharada. Una muestra de nuestra carta.")}</p><a class="text-link" href={page('carta', lang)}>{t(lang, "Explorá la carta completa")}</a></div></div>
+    <div class="dishes flavor-selection">{dishes.map(dish => <DishCard lang={lang} dish={dish} />)}</div>
     <p class="fine">{t(lang, "Platos y precios ilustrativos en ARS. La disponibilidad se confirmará por sucursal.")}</p>
+  </section>
+  <section class="home-locations location-experience" id="locales">
+    <figure class="local-scene">
+      <div class="local-scene-image">
+        <img src={asset('ambiente.webp')} alt={t(lang, "Un interior con mesas de madera y sillones rosas")} width="1100" height="1375" loading="lazy" />
+        <span class="scene-caption">{t(lang, "Quedate")}<br /><em>{t(lang, "un ratito más.")}</em></span>
+      </div>
+      <figcaption>{t(lang, "Imagen de referencia de marca. Ambientes de Corrientes a confirmar.")}</figcaption>
+    </figure>
+    <div class="location-copy">
+      <p class="section-kicker">{t(lang, "La experiencia Panera")}</p>
+      <h2>{t(lang, "¿Dónde nos")}<br /><em>{t(lang, "encontramos?")}</em></h2>
+      <p>{t(lang, "Dos sucursales en Corrientes Capital.")}<br />{t(lang, "Elegí tu próxima mesa.")}</p>
+      <p class="location-story">{t(lang, "Hay mesas que invitan a bajar un cambio. Un café, algo rico y esa charla que se alarga.")}</p>
+      <div class="branch-shortcuts">
+        {[1, 2].map(n => <article><h3>{t(lang, 'Sucursal {n}', {n})}</h3><div><a class="button" href={page('sucursales', lang) + '#sucursal-' + n}>{t(lang, 'Reservar en sucursal {n}', {n})}</a><a class="text-link" href={page('carta', lang) + '?sucursal=' + n}>{t(lang, 'Ver carta de sucursal {n}', {n})}</a></div></article>)}
+        <a class="text-link" href={page('sucursales', lang)}>{t(lang, "Direcciones, horarios y delivery")}</a>
+      </div>
+    </div>
   </section>
   <Moments lang={lang} /><Events lang={lang} preview /><Neon lang={lang} />
 </SiteLayout>

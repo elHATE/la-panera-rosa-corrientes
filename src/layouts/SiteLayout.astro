@@ -16,7 +16,7 @@ const absolute = (code) => new URL(page(currentRoute, code), Astro.site || Astro
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
-    <meta name="theme-color" content="#8d2949" />
+    <meta name="theme-color" content="#b94765" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -24,7 +24,7 @@ const absolute = (code) => new URL(page(currentRoute, code), Astro.site || Astro
     {locales.map(code => <link rel="alternate" hreflang={languageTags[code]} href={absolute(code)} />)}
     <link rel="alternate" hreflang="x-default" href={absolute('es')} />
   </head>
-  <body class="m-0 bg-paper font-body text-ink">
+  <body class="m-0 bg-paper font-body text-ink" data-page={currentRoute || 'inicio'}>
     <a class="skip" href="#main-content">{t(lang, 'Saltar al contenido')}</a>
     <Header lang={lang} /><main id="main-content" tabindex="-1"><slot /></main><Footer lang={lang} /><MobileActions lang={lang} /><ExperienceDialog lang={lang} />
     <script>

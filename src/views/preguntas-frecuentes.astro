@@ -8,7 +8,7 @@ import Faq from '../components/Faq.astro';
 import { page } from '../lib/urls.js';
 ---
 <SiteLayout lang={lang} title={t(lang, "Preguntas frecuentes · La Panera Rosa Corrientes")} description={t(lang, "Consultas sobre reservas, delivery, accesibilidad, mascotas, medios de pago y gift cards. Información de demostración.")}>
-  <PageIntro lang={lang} title={t(lang, "Antes de venir,")} accent={t(lang, "resolvamos tus dudas.")} description={t(lang, "Encontrá la información para preparar tu visita. Los datos operativos y las políticas todavía deben confirmarse con cada sucursal.")} />
+  <PageIntro lang={lang} eyebrow={t(lang, 'Preguntas frecuentes')}  title={t(lang, "Antes de venir,")} accent={t(lang, "resolvamos tus dudas.")} description={t(lang, "Encontrá la información para preparar tu visita. Los datos operativos y las políticas todavía deben confirmarse con cada sucursal.")} />
   <Faq lang={lang} />
   <section class="route-cta"><h2>{t(lang, "¿Te quedó")}<br><em>{t(lang, "alguna pregunta?")}</em></h2><a class="button" href={page('sucursales', lang) + '#contacto'}>{t(lang, "Ver contacto por sucursal")}</a></section>
 </SiteLayout>

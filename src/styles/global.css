@@ -5,15 +5,19 @@
 @import "./pages.css";
 @import "./languages.css";
 @import "./menu.css";
+@import "./editorial.css";
+@import "./brand-experience.css";
+@import "./internal-experience.css";
+@import "./dialogs.css";
 @import "tailwindcss/utilities.css" layer(utilities) source("../");
 @theme {
-  --color-paper: #fffaf5;
-  --color-pink: #f2d9dd;
-  --color-wine: #8d2949;
-  --color-ink: #562b38;
-  --color-muted: #79535e;
-  --color-line: #d9bac1;
-  --color-control: #9b6e7c;
-  --font-body: 'Segoe UI', Arial, sans-serif;
-  --font-display: Georgia, serif;
+  --color-paper: #ffffff;
+  --color-pink: #fbd4d7;
+  --color-wine: #b94765;
+  --color-ink: #292326;
+  --color-muted: #595155;
+  --color-line: #e8b9c3;
+  --color-control: #ac6073;
+  --font-body: 'Inter', Arial, sans-serif;
+  --font-display: 'Nunito', Arial, sans-serif;
 }
