@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-const jsCode = readFileSync(new URL('./preparar-consulta.js', import.meta.url), 'utf8');
+const jsCode = readFileSync(new URL('./preparar-consulta.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const origins = 'https://elhate.github.io,http://127.0.0.1:4321,http://localhost:4321,http://127.0.0.1:4322';
 const node = (name, type, typeVersion, position, parameters, extra = {}) => ({ id: `panera-${name.toLowerCase().replaceAll(' ', '-')}`, name, type: `n8n-nodes-base.${type}`, typeVersion, position, parameters, ...extra });
 const ok = "typeof $json.message?.content === 'string' && $json.message.content.trim() && $json.message.content.length <= 12000";

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-const code = readFileSync(new URL('../infra/chat/preparar-consulta.js', import.meta.url), 'utf8');
+const code = readFileSync(new URL('../infra/chat/preparar-consulta.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const prepare = body => JSON.parse(JSON.stringify(vm.runInNewContext(`(function(){${code}\n})()`, { $input: { first: () => ({ json: { body } }) } })[0].json));
 const body = { clientId: 'panera-rosa', locale: 'es', message: 'Hola', history: [] };
 const pair = [{ role: 'user', content: 'Pregunta' }, { role: 'assistant', content: 'Respuesta' }];
