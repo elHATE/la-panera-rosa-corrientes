@@ -1,5 +1,5 @@
 ---
-import { t, formatPrice } from '../i18n/index.js';
+import { t } from '../i18n/index.js';
 const lang = Astro.props.lang || 'es';
 
 import { asset } from '../lib/urls.js';
@@ -10,6 +10,5 @@ const { dish, variant = 'preview' } = Astro.props;
   <div class="dish-info">
     <h3>{dish.name}</h3>
     <p>{dish.desc}</p>
-    <div class="dish-bottom"><strong>{formatPrice(dish.price, lang)}</strong><span>{t(lang, "Precio ilustrativo")}</span></div>
   </div>
 </article>

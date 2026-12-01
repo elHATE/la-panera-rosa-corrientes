@@ -30,8 +30,8 @@
  .menu-location .text-link { font-size:.875rem; }
  .menu-caption { border-block:1px dotted #cf92a3; padding-block:16px; font-size:.75rem; }
  .menu-toolbar { gap:24px; padding-block:24px; }
- .menu-toolbar .search input,.menu-sort select { border-radius:50px; background:white; padding-inline:18px; font-size:.9375rem; }
- .menu-sort>span,.menu-toolbar .search-label { font-size:.8125rem; }
+ .menu-toolbar .search input { border-radius:50px; background:white; padding-inline:18px; font-size:.9375rem; }
+ .menu-toolbar .search-label { font-size:.8125rem; }
  .menu-categories { border:0; gap:10px; padding:2px 2px 12px; }
  .menu-categories button { border:1px solid #d5a4b3; border-radius:50px; background:white; font-size:.875rem; padding:12px 20px; }
  .menu-categories button[aria-pressed="true"] { background:var(--wine); border-color:var(--wine); color:white; }
@@ -42,8 +42,6 @@
  .menu-dish img { height:245px; border-radius:100px 100px 14px 14px; }
  .menu-dish h3 { font-size:1.625rem; line-height:1.15; text-wrap:pretty; }
  .menu-dish p { font-size:.9375rem; line-height:1.65; }
- .menu-dish .dish-bottom strong { color:var(--wine); font-size:1.125rem; }
- .menu-dish .dish-bottom span { font-size:.75rem; }
  .menu-diet-note { background:white; border:1px solid #edc5ce; border-radius:18px; padding-inline:22px; }
  .menu-diet-note p { font-size:.9375rem; }
  .menu-page .empty-state { border:1px solid #e1adb9; border-radius:24px; padding:32px; }
@@ -162,8 +160,6 @@
   .menu-location-controls { padding:20px 20px 12px; }
   .menu-location label { font-size:.875rem; }
   .menu-toolbar { gap:14px; padding-block:20px; }
-  .menu-sort { grid-template-columns:minmax(0,1fr) minmax(0,190px); }
-  .menu-sort>span { font-size:.8125rem; }
   .menu-categories { gap:8px; }
   .menu-categories button { font-size:.8125rem; padding:12px 15px; gap:8px; }
   .menu-results { grid-template-columns:minmax(0,1fr); gap:20px; }
@@ -171,8 +167,6 @@
   .menu-dish img { height:165px; border-radius:65px 65px 12px 12px; }
   .menu-dish h3 { font-size:1.375rem; line-height:1.2; }
   .menu-dish p { font-size:.875rem; line-height:1.65; }
-  .menu-dish .dish-bottom strong { font-size:1rem; }
-  .menu-dish .dish-bottom span { font-size:.75rem; }
   .menu-diet-note { padding-inline:18px; }
   .menu-diet-note summary { font-size:.875rem; line-height:1.65; }
   .local-grid { grid-template-columns:minmax(0,1fr); gap:24px; }

@@ -45,10 +45,6 @@
  .flavor-selection .dish h3 { font-size:clamp(1.5rem,2.2vw,2rem); margin:0 0 14px; line-height:1.08; }
  .flavor-selection .dish:first-child h3 { font-size:clamp(1.875rem,2.7vw,2.5rem); }
  .flavor-selection .dish p { font-size:1rem; line-height:1.65; min-height:0; max-width:43ch; }
- .flavor-selection .dish-bottom { display:block; margin-top:20px; padding-top:14px; min-height:0; }
- .flavor-selection .dish-bottom strong { font-size:1.0625rem; }
- .flavor-selection .dish-bottom span { display:block; font-size:.75rem; margin-top:2px; }
- .home-flavors>.fine { margin:30px 0 0; font-size:.75rem; }
  main>section.home-locations { background:var(--rose-light); border-top:1px solid #edc5ce; padding-top:60px; padding-bottom:60px; }
  .home-locations h2 { font-size:clamp(2rem,3.4vw,3rem); }
  .home-locations h2 em { font-style:normal; }
@@ -86,7 +82,6 @@
  .round-control:hover:not(:disabled) { background:var(--wine); }
  .home-flavors .section-heading h2 em,.home-locations h2 em,.moments h2 em,.moments .moment-stack h3 em { font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:400; color:var(--wine); }
  .flavor-selection .dish h3 { letter-spacing:-.025em; line-height:1.15; }
- .flavor-selection .dish:first-child .dish-bottom { max-width:100%; }
  .moments .feature { border-radius:28px; }
  .moments .feature h3,.moments .feature p { color:white; }
  .moments .moment-stack p { font-family:var(--font-body); }
@@ -149,7 +144,6 @@
   .flavor-selection .dish h3 { font-size:1.75rem; }
   .flavor-selection .dish p { font-size:.9375rem; }
   .flavor-selection .dish:first-child h3 { font-size:2.5rem; }
-  .flavor-selection .dish-bottom { margin-top:14px; padding-top:10px; }
   main>section.home-locations { padding-block:48px; }
   main>section.moments { padding-block:56px; }
   .moments h2 { font-size:2.65rem; } .moments .feature { min-height:480px; }

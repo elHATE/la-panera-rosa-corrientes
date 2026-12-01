@@ -20,7 +20,6 @@ const dishes = ['french-toast', 'brunch', 'almuerzo'].map(id => menu.find(dish =
   <section id="sabores" class="home-flavors">
     <div class="section-heading"><div><p class="section-kicker">{t(lang, "La carta, un pequeño adelanto")}</p><h2>{t(lang, "El antojo")}<br><em>{t(lang, "empieza acá.")}</em></h2></div><div class="section-aside"><p>{t(lang, "De la primera taza a la última cucharada. Una muestra de nuestra carta.")}</p><a class="text-link" href={page('carta', lang)}>{t(lang, "Explorá la carta completa")}</a></div></div>
     <div class="dishes flavor-selection">{dishes.map(dish => <DishCard lang={lang} dish={dish} />)}</div>
-    <p class="fine">{t(lang, "Platos y precios ilustrativos en ARS. La disponibilidad se confirmará por sucursal.")}</p>
   </section>
   <section class="home-locations location-experience" id="locales">
     <figure class="local-scene">

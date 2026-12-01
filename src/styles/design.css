@@ -71,9 +71,6 @@ select,.filters button,.search input,dialog input{border-color:var(--control-lin
 .menu-status .text-link{font-size:13px}
 .demo-note{font-size:12px;color:var(--muted);margin:4px 0 26px;max-width:75ch}
 .dish p{font-size:14px;line-height:1.65;min-height:70px}
-.dish-bottom{align-items:baseline;font-variant-numeric:tabular-nums}
-.dish-bottom strong{font-size:16px}
-.dish-bottom span{font-size:12px}
 .empty-state{padding:35px 24px;background:#f5e9e4;border-radius:12px}
 .empty-state h3{font-size:30px;margin-bottom:12px}
 .empty-state p{font-size:14px;color:var(--muted);margin-bottom:22px}
@@ -113,7 +110,6 @@ summary{font-size:15px;min-height:54px}
  .demo-note{font-size:12px;margin-top:8px}
  .dish h3{font-size:24px}
  .dish p{font-size:14px;line-height:1.55}
- .dish-bottom{min-height:64px}
  .local-grid article{padding:26px}
  .local-grid .local-actions{gap:22px;flex-wrap:wrap}
  .local-grid .delivery{font-size:13px;text-align:left}

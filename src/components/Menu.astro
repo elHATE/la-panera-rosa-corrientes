@@ -11,10 +11,9 @@ const dishes = getDishes(lang);
     <div class="menu-heading-copy"><p class="section-kicker">{t(lang, "Hecho para tentar")}</p><h1>{t(lang, 'La carta.')}<br><em>{t(lang, 'Tu próximo antojo.')}</em></h1><p>{t(lang, 'Algo dulce, un brunch sin apuro o una pausa para almorzar. Encontrá lo que te tienta hoy.')}</p></div>
     <div class="menu-location"><div class="menu-preview-photo"><img src={asset("frenchtoast.jpg")} alt="" width="1333" height="2000" /><span aria-hidden="true">{t(lang, "Un primer antojo.")}</span></div><div class="menu-location-controls"><label for="menu-local">{t(lang, 'Elegí dónde vas a disfrutarlo')}</label><select id="menu-local"><option value="1">{t(lang, 'Corrientes · Sucursal 1')}</option><option value="2">{t(lang, 'Corrientes · Sucursal 2')}</option></select><button class="text-link" data-action="reserva">{t(lang, 'Reservar en este local')}</button></div></div>
   </div>
-  <p class="menu-caption">{t(lang, 'Carta de ejemplo · Precios en pesos argentinos (ARS) · Disponibilidad a confirmar por sucursal.')}</p>
+  <p class="menu-caption">{t(lang, 'Carta de ejemplo · Disponibilidad a confirmar por sucursal.')}</p>
   <div class="menu-toolbar">
     <label class="search"><span class="search-label">{t(lang, 'Buscá en la carta')}</span><input id="search" type="search" placeholder={t(lang, 'Buscá por plato o ingrediente')} autocomplete="off" /></label>
-    <label class="menu-sort"><span>{t(lang, 'Ordenar por')}</span><select id="menu-sort"><option value="featured">{t(lang, 'Orden de la carta')}</option><option value="price-asc">{t(lang, 'Menor precio')}</option><option value="price-desc">{t(lang, 'Mayor precio')}</option></select></label>
   </div>
   <div class="menu-categories" role="group" aria-label={t(lang, 'Categorías de la carta')}>
     {categories.map(category => <button type="button" data-filter={category.id} aria-pressed={category.id === 'all' ? 'true' : 'false'}>{t(lang, category.label)}<span aria-hidden="true">{category.id === 'all' ? dishes.length : dishes.filter(dish => dish.cat === category.id).length}</span></button>)}
