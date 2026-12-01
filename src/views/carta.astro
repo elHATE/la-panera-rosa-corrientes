@@ -4,7 +4,9 @@ const lang = Astro.props.lang || 'es';
 
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Menu from '../components/Menu.astro';
+import PageIntro from '../components/PageIntro.astro';
 ---
 <SiteLayout lang={lang} title={t(lang, "La carta · La Panera Rosa Corrientes")} description={t(lang, "Explorá la carta de ejemplo por sucursal: desayunos, meriendas y platos para compartir.")}>
+  <PageIntro lang={lang} compact image="frenchtoast.jpg" title={t(lang, 'La carta.')} accent={t(lang, 'Tu próximo antojo.')} description={t(lang, 'Algo dulce, un brunch sin apuro o una pausa para almorzar. Encontrá lo que te tienta hoy.')} />
   <Menu lang={lang} />
 </SiteLayout>
