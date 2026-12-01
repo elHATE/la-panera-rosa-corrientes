@@ -1,5 +1,6 @@
 import { t, languageTags } from '../i18n/index.js';
 import { asset, page } from '../lib/urls.js';
+import { socialLinks } from '../data/social.js';
 
 const lang = document.documentElement.dataset.locale || 'es';
 const tr = (key, values) => t(lang, key, values);
@@ -87,8 +88,12 @@ function render(kind, number) {
   } else if (kind === 'empleo') {
     content.append(copy('Un espacio para conocer las áreas de trabajo y enviar tu CV al correo oficial de las sucursales de Corrientes.'), note('El correo y las búsquedas abiertas están pendientes de confirmación.'), actions(link('Conocer Panera', 'nosotros'), closeButton()));
   } else if (kind === 'redes') {
-    const channels = el('ul', 'dialog-channels'); ['Instagram','Facebook','TikTok'].forEach(name => channels.append(el('li','',name)));
-    content.append(channels, copy('Los enlaces se agregarán al confirmar las cuentas del cliente.'), actions(link('Ver contacto', 'sucursales', '#contacto'), closeButton()));
+    const channels = el('ul', 'dialog-channels');
+    socialLinks.forEach(social => {
+      const item = el('li'); const anchor = el('a', '', `${social.name} · ${social.handle}`);
+      anchor.href = social.url; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer'; item.append(anchor); channels.append(item);
+    });
+    content.append(channels, actions(closeButton()));
   }
 }
 function openDialog(trigger) {

@@ -2,15 +2,16 @@
 import { page } from '../lib/urls.js';
 import { t } from '../i18n/index.js';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import MusicControl from './MusicControl.astro';
 const { lang = 'es' } = Astro.props;
 const links = [['carta', 'Carta'], ['sucursales', 'Sucursales'], ['eventos', 'Eventos'], ['nosotros', 'Nosotros']];
 ---
 <div class="demo-bar utility-bar">
   <p>{t(lang, 'Vista de presentación · Contenidos de ejemplo · Reservas y compras simuladas')}</p>
-  <LanguageSwitcher lang={lang} />
+  <div class="utility-controls"><MusicControl lang={lang} /><LanguageSwitcher lang={lang} /></div>
 </div>
 <header>
-  <a class="logo" href={page('', lang)} aria-label={t(lang, 'La Panera Rosa, inicio')}><span>La Panera</span><strong>ROSA</strong></a>
+  <a class="logo" href={page('', lang)} aria-label={t(lang, 'La Panera Rosa, inicio').replace('La Panera Rosa', 'La Panera Rosa NEA')}><span>La Panera</span><strong>ROSA</strong><small class="brand-region">NEA</small></a>
   <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav">{t(lang, 'Menú')} <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
   <nav id="main-nav" aria-label={t(lang, 'Principal')}>
     {links.map(([route, label]) => <a href={page(route, lang)} aria-current={Astro.url.pathname === page(route, lang) ? 'page' : undefined}>{t(lang, label)}</a>)}

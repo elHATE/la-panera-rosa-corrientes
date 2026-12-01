@@ -1,0 +1,18 @@
+---
+import { asset } from '../lib/urls.js';
+const lang = Astro.props.lang || 'es';
+const labels = {
+  es: { play: 'Activar música', pause: 'Pausar música', error: 'No se pudo reproducir la música. Intentá nuevamente.' },
+  en: { play: 'Play music', pause: 'Pause music', error: 'Music could not be played. Please try again.' },
+  pt: { play: 'Ativar música', pause: 'Pausar música', error: 'Não foi possível reproduzir a música. Tente novamente.' },
+}[lang];
+---
+<div class="music-control" data-music-control data-play={labels.play} data-pause={labels.pause} data-error={labels.error}>
+  <audio data-music-audio data-src={asset('panera-theme.mp3')} preload="none" loop></audio>
+  <button type="button" data-music-toggle aria-label={labels.play} title={labels.play}>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="3"/><ellipse cx="17" cy="16" rx="3" ry="3"/></svg>
+    <span data-music-label>{labels.play}</span>
+  </button>
+  <span class="sr" data-music-status role="status"></span>
+</div>
+<script>import '../scripts/music.js';</script>

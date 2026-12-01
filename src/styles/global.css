@@ -9,6 +9,7 @@
 @import "./brand-experience.css";
 @import "./internal-experience.css";
 @import "./dialogs.css";
+@import "./brand-details.css";
 @import "tailwindcss/utilities.css" layer(utilities) source("../");
 @theme {
   --color-paper: #ffffff;
