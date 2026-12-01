@@ -21,6 +21,7 @@ jobs:
       GITHUB_REPOSITORY: ${{ github.repository }}
       SITE_URL: ${{ vars.SITE_URL }}
       SITE_BASE: ${{ vars.SITE_BASE }}
+      PUBLIC_CHAT_WEBHOOK_URL: ${{ vars.PUBLIC_CHAT_WEBHOOK_URL }}
     steps:
       - uses: actions/checkout@v7
       - name: Install, build and upload static site
@@ -28,7 +29,7 @@ jobs:
         with:
           node-version: 24
           package-manager: npm@10.9.9
-          build-cmd: npm run test:menu && npm run build && npm run verify
+          build-cmd: npm run test:menu && npm run test:chat && npm run build && npm run verify
 
   deploy:
     needs: build

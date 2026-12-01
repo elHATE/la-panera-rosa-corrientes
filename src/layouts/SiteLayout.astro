@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileActions from '../components/MobileActions.astro';
 import ExperienceDialog from '../components/ExperienceDialog.astro';
+import ChatWidget from '../components/ChatWidget.astro';
 import { t, locales, languageTags } from '../i18n/index.js';
 import { page, routeKey } from '../lib/urls.js';
 const { lang = 'es', title = t(lang, 'La Panera Rosa · Corrientes'), description = t(lang, 'Mockup de la experiencia web de La Panera Rosa en Corrientes.') } = Astro.props;
@@ -27,6 +28,7 @@ const absolute = (code) => new URL(page(currentRoute, code), Astro.site || Astro
   <body class="m-0 bg-paper font-body text-ink" data-page={currentRoute || 'inicio'}>
     <a class="skip" href="#main-content">{t(lang, 'Saltar al contenido')}</a>
     <Header lang={lang} /><main id="main-content" tabindex="-1"><slot /></main><Footer lang={lang} /><MobileActions lang={lang} /><ExperienceDialog lang={lang} />
+    <ChatWidget lang={lang} />
     <script>
       import '../scripts/site.js';
     </script>

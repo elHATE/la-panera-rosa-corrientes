@@ -1,0 +1,30 @@
+---
+import { chatCopy } from '../data/chat.js';
+import '../styles/chat.css';
+const lang = Astro.props.lang || 'es';
+const copy = chatCopy[lang] || chatCopy.es;
+const webhook = import.meta.env.PUBLIC_CHAT_WEBHOOK_URL || '';
+---
+<panera-chat data-locale={lang} data-webhook-url={webhook} data-copy={JSON.stringify(copy)}>
+  <section id="panera-chat-panel" class="panera-chat-panel" data-chat-panel role="dialog" aria-labelledby="panera-chat-title" hidden>
+    <div class="panera-chat-heading">
+      <div><p>{copy.subtitle}</p><h2 id="panera-chat-title">{copy.title}</h2></div>
+      <button type="button" data-chat-close aria-label={copy.close}>×</button>
+    </div>
+    <div class="panera-chat-toolbar"><button type="button" data-chat-reset>{copy.reset}</button><span>ES · EN · PT</span></div>
+    <div class="panera-chat-log" data-chat-messages role="log" aria-live="polite" aria-relevant="additions text"></div>
+    <div class="panera-chat-suggestions" data-chat-suggestions>{copy.suggestions.map(question => <button type="button" data-chat-question={question}>{question}</button>)}</div>
+    <p class="panera-chat-status" data-chat-status role="status"></p>
+    <div class="panera-chat-error" data-chat-error role="alert" hidden><p data-chat-error-text></p><button type="button" data-chat-retry>{copy.retry}</button></div>
+    <form class="panera-chat-form" data-chat-form>
+      <label class="panera-chat-sr" for="panera-chat-input">{copy.placeholder}</label>
+      <input id="panera-chat-input" data-chat-input type="text" maxlength="2000" placeholder={copy.placeholder} autocomplete="off" required />
+      <button type="submit" data-chat-send>{copy.send}</button>
+    </form>
+    <div class="panera-chat-footnote"><p>{copy.notice}</p><button type="button" disabled>{copy.whatsapp}</button></div>
+  </section>
+  <button class="panera-chat-launcher" data-chat-toggle type="button" aria-expanded="false" aria-controls="panera-chat-panel" aria-label={copy.open}>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H4l-2 3V11.5a9 9 0 0 1 18 0Z"/><path d="M7 10h8M7 14h5"/></svg><span>{copy.open}</span>
+  </button>
+</panera-chat>
+<script>import '../scripts/chat.js';</script>
